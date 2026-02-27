@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A-TBK ANHAR — Asesmen Karakter Pelajar Pro v7</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --sky:#3b82f6;--sky-lt:#dbeafe;--sky-dk:#1d4ed8;
+  --sun:#f59e0b;--sun-lt:#fef3c7;
+  --leaf:#10b981;--leaf-lt:#d1fae5;
+  --rose:#ef4444;--rose-lt:#fee2e2;
+  --violet:#8b5cf6;--violet-lt:#ede9fe;
+  --coral:#f97316;--coral-lt:#ffedd5;
+  --pink:#ec4899;--pink-lt:#fce7f3;
+  --ink:#1e293b;--ink-soft:#475569;
+  --paper:#f8fafc;--white:#ffffff;
+  --border:rgba(30,41,59,0.1);
+  --shadow-sm:0 2px 10px rgba(59,130,246,0.08);
+  --shadow-md:0 8px 30px rgba(59,130,246,0.12);
+  --radius:20px;--radius-sm:12px;--radius-xs:8px;
+  --display:'Fredoka',system-ui,sans-serif;
+  --body:'Nunito',system-ui,sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 8% 12%,rgba(59,130,246,.08) 0%,transparent 40%),radial-gradient(circle at 90% 20%,rgba(245,158,11,.07) 0%,transparent 35%),radial-gradient(circle at 75% 80%,rgba(16,185,129,.07) 0%,transparent 40%),radial-gradient(circle at 15% 85%,rgba(139,92,246,.06) 0%,transparent 35%);pointer-events:none;z-index:0;}
+.header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:2px solid var(--sky-lt);padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:40px;height:40px;background:linear-gradient(135deg,var(--sky),var(--sky-dk));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 12px rgba(59,130,246,.35);}
+.logo-text{font-family:var(--display);font-size:1.25rem;font-weight:700;color:var(--sky-dk);letter-spacing:.01em;}
+.logo-text span{color:var(--sun);}
+.badge-v{background:linear-gradient(135deg,var(--sun),var(--coral));color:white;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:20px;box-shadow:0 2px 8px rgba(245,158,11,.3);}
+.header-right{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--ink-soft);font-weight:600;}
+.header-right i{color:var(--sky);}
+.progress-wrap{position:sticky;top:62px;z-index:190;background:white;border-bottom:2px solid var(--sky-lt);padding:12px 20px;}
+.progress-steps{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:0;}
+.ps-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;position:relative;}
+.ps-item::after{content:'';position:absolute;top:18px;left:50%;width:100%;height:3px;background:var(--border);z-index:0;transition:background .4s;}
+.ps-item:last-child::after{display:none;}
+.ps-item.done::after{background:var(--sky);}
+.ps-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;z-index:1;border:3px solid var(--border);background:white;color:var(--ink-soft);transition:.3s;}
+.ps-item.done .ps-dot{background:var(--sky);color:white;border-color:var(--sky);box-shadow:0 2px 8px rgba(59,130,246,.3);}
+.ps-item.active .ps-dot{background:var(--sun);color:white;border-color:var(--sun);box-shadow:0 2px 8px rgba(245,158,11,.3);animation:pulse-dot 1.5s infinite;}
+@keyframes pulse-dot{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.ps-label{font-size:.62rem;font-weight:700;color:var(--ink-soft);text-align:center;line-height:1.2;white-space:nowrap;}
+.ps-item.active .ps-label{color:var(--sky-dk);}
+.ps-item.done .ps-label{color:var(--sky);}
+.container{max-width:680px;margin:0 auto;padding:32px 20px 80px;position:relative;z-index:1;}
+.step-panel{display:none;animation:slideUp .4s cubic-bezier(.22,1,.36,1) both;}
+.step-panel.active{display:block;}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.step-hero{text-align:center;margin-bottom:28px;}
+.step-emoji{font-size:3.2rem;display:block;margin-bottom:10px;animation:bounce-in .5s cubic-bezier(.22,1,.36,1);}
+@keyframes bounce-in{from{transform:scale(.5);opacity:0;}to{transform:scale(1);opacity:1;}}
+.step-title{font-family:var(--display);font-size:1.9rem;font-weight:700;color:var(--sky-dk);margin-bottom:6px;line-height:1.2;}
+.step-desc{font-size:.92rem;color:var(--ink-soft);line-height:1.65;max-width:480px;margin:0 auto;}
+.card{background:white;border-radius:var(--radius);border:2px solid var(--sky-lt);padding:22px;box-shadow:var(--shadow-sm);margin-bottom:18px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--sky),var(--violet));}
+.card.sun-top::before{background:linear-gradient(to right,var(--sun),var(--coral));}
+.card.leaf-top::before{background:linear-gradient(to right,var(--leaf),var(--sky));}
+.card.rose-top::before{background:linear-gradient(to right,var(--rose),var(--pink));}
+.card.violet-top::before{background:linear-gradient(to right,var(--violet),var(--pink));}
+.card-label{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:.9rem;font-weight:600;color:var(--sky-dk);margin-bottom:16px;}
+.card-label .cl-icon{width:30px;height:30px;border-radius:8px;background:var(--sky-lt);color:var(--sky-dk);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.card-label.sun .cl-icon{background:var(--sun-lt);color:var(--coral);}
+.card-label.leaf .cl-icon{background:var(--leaf-lt);color:var(--leaf);}
+.card-label.rose .cl-icon{background:var(--rose-lt);color:var(--rose);}
+.card-label.violet .cl-icon{background:var(--violet-lt);color:var(--violet);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{margin-bottom:18px;}
+.form-group:last-child{margin-bottom:0;}
+.form-label{display:block;font-size:.82rem;font-weight:700;color:var(--sky-dk);margin-bottom:7px;letter-spacing:.01em;}
+.input-wrap{position:relative;}
+.input-wrap .inp-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--sky);font-size:1rem;pointer-events:none;}
+.form-input{width:100%;padding:12px 15px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:var(--body);font-size:.95rem;color:var(--ink);background:var(--paper);transition:border-color .2s,box-shadow .2s,background .2s;appearance:none;-webkit-appearance:none;}
+.form-input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(59,130,246,.15);background:white;}
+.input-wrap .form-input{padding-left:40px;}
+select.form-input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%233b82f6' d='M5 7l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px;cursor:pointer;}
+.jenjang-row{display:flex;gap:10px;flex-wrap:wrap;}
+.jenjang-pill{flex:1;min-width:80px;padding:10px 8px;border-radius:var(--radius-sm);border:2px solid var(--border);background:var(--paper);text-align:center;cursor:pointer;transition:.2s;font-family:var(--body);}
+.jenjang-pill:hover{border-color:var(--sky);background:var(--sky-lt);}
+.jenjang-pill input[type=radio]{display:none;}
+.jenjang-pill.checked{border-color:var(--sky);background:var(--sky);color:white;box-shadow:0 3px 10px rgba(59,130,246,.3);}
+.jenjang-emoji{display:block;font-size:1.6rem;margin-bottom:3px;}
+.jenjang-label{font-size:.75rem;font-weight:700;}
+.opt-group{display:flex;flex-direction:column;gap:9px;}
+.opt-card{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:.2s;background:white;}
+.opt-card:hover{border-color:var(--sky);background:var(--sky-lt);}
+.opt-card:has(input:checked){border-color:var(--sky);background:var(--sky-lt);}
+.opt-card.warn-opt{border-color:#fca5a5;background:#fff8f8;}
+.opt-card.warn-opt:hover{border-color:var(--rose);background:var(--rose-lt);}
+.opt-card.warn-opt:has(input:checked){border-color:var(--rose);background:var(--rose-lt);}
+.opt-card input{margin-top:3px;accent-color:var(--sky);flex-shrink:0;width:16px;height:16px;}
+.opt-card.warn-opt input{accent-color:var(--rose);}
+.opt-em{font-size:1.5rem;flex-shrink:0;line-height:1;margin-top:1px;width:30px;text-align:center;}
+.opt-body{flex:1;}
+.opt-main{font-size:.9rem;font-weight:700;color:var(--ink);}
+.opt-hint{font-size:.77rem;color:var(--ink-soft);margin-top:2px;line-height:1.4;}
+.opt-section-label{font-size:.8rem;font-weight:800;color:var(--sky-dk);letter-spacing:.04em;text-transform:uppercase;margin:16px 0 8px;display:flex;align-items:center;gap:7px;}
+.opt-section-label::before{content:'';display:inline-block;width:14px;height:3px;border-radius:3px;background:var(--sky);}
+/* Brain quiz 2-col */
+.brain-quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.brain-quiz-card{padding:14px 12px;border-radius:var(--radius-sm);border:2px solid var(--border);cursor:pointer;transition:.2s;background:white;text-align:center;}
+.brain-quiz-card:hover{border-color:var(--sky);background:var(--sky-lt);}
+.brain-quiz-card:has(input:checked){border-color:var(--sky);background:var(--sky);color:white;}
+.brain-quiz-card input{display:none;}
+.bqc-em{font-size:1.6rem;display:block;margin-bottom:5px;}
+.bqc-main{font-size:.82rem;font-weight:800;line-height:1.3;}
+.bqc-sub{font-size:.7rem;opacity:.7;margin-top:3px;}
+/* Multiple Intelligence selector */
+.mi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+.mi-card{padding:14px 10px;border-radius:var(--radius-sm);border:2px solid var(--border);cursor:pointer;transition:.2s;background:white;text-align:center;}
+.mi-card:hover{border-color:var(--sky);background:var(--sky-lt);}
+.mi-card.selected{border-color:var(--sky);background:var(--sky);color:white;box-shadow:0 3px 10px rgba(59,130,246,.3);}
+.mi-card input[type=checkbox]{display:none;}
+.mi-em{font-size:1.8rem;display:block;margin-bottom:5px;}
+.mi-name{font-size:.76rem;font-weight:800;line-height:1.3;}
+.mi-hint{font-size:.67rem;opacity:.7;margin-top:2px;line-height:1.2;}
+.mi-counter{font-size:.78rem;color:var(--ink-soft);font-weight:700;margin-bottom:10px;padding:6px 12px;background:var(--sky-lt);border-radius:20px;display:inline-block;}
+.upload-zone{border:2.5px dashed var(--sky-lt);border-radius:var(--radius);padding:28px 20px;text-align:center;cursor:pointer;transition:.25s;background:#f0f9ff;display:block;margin-bottom:18px;}
+.upload-zone:hover{border-color:var(--sky);background:var(--sky-lt);}
+.upload-zone.has-img{padding:10px;border-style:solid;border-color:var(--sky);}
+#previewImage{max-width:100%;max-height:200px;border-radius:var(--radius-sm);display:none;box-shadow:var(--shadow-sm);}
+.upload-emoji{font-size:2.5rem;display:block;margin-bottom:8px;}
+.upload-text{font-size:.9rem;font-weight:700;color:var(--sky-dk);}
+.upload-sub{font-size:.76rem;color:var(--ink-soft);margin-top:3px;}
+.nav-row{display:flex;gap:12px;margin-top:28px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border:none;border-radius:50px;font-family:var(--body);font-size:.95rem;font-weight:800;cursor:pointer;transition:.2s;text-decoration:none;white-space:nowrap;}
+.btn:active{transform:scale(.97);}
+.btn-sky{background:linear-gradient(135deg,var(--sky),var(--sky-dk));color:white;flex:1;box-shadow:0 4px 18px rgba(59,130,246,.3);}
+.btn-sky:hover{box-shadow:0 6px 24px rgba(59,130,246,.4);}
+.btn-outline{background:white;border:2px solid var(--border);color:var(--ink-soft);font-weight:700;}
+.btn-outline:hover{border-color:var(--sky);color:var(--sky-dk);background:var(--sky-lt);}
+.btn-sun{background:linear-gradient(135deg,var(--sun),var(--coral));color:white;box-shadow:0 4px 18px rgba(245,158,11,.3);}
+.btn-leaf{background:linear-gradient(135deg,var(--leaf),#059669);color:white;box-shadow:0 4px 16px rgba(16,185,129,.3);}
+.btn-pink{background:linear-gradient(135deg,var(--pink),var(--violet));color:white;}
+.loading-wrap{text-align:center;padding:60px 20px;}
+.loader-ring{width:80px;height:80px;margin:0 auto 24px;border:5px solid var(--sky-lt);border-top-color:var(--sky);border-right-color:var(--sun);border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-emoji{font-size:2.5rem;display:block;margin-bottom:12px;}
+.loading-h{font-family:var(--display);font-size:1.5rem;color:var(--sky-dk);margin-bottom:8px;}
+.loading-p{font-size:.88rem;color:var(--ink-soft);}
+.load-steps{margin-top:28px;text-align:left;display:flex;flex-direction:column;gap:10px;}
+.load-item{display:flex;align-items:center;gap:12px;font-size:.87rem;color:var(--ink-soft);opacity:.35;transition:.4s;}
+.load-item.done{opacity:1;color:var(--ink);}
+.load-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:.4s;}
+.load-item.done .load-dot{background:var(--leaf);}
+.load-em{font-size:1rem;}
+/* REPORT */
+.rep-cover{border-radius:var(--radius);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow-md);}
+.rep-cover-top{background:linear-gradient(135deg,var(--sky-dk) 0%,#1e40af 50%,var(--violet) 100%);padding:32px 24px 28px;color:white;position:relative;overflow:hidden;}
+.rep-cover-top::before{content:'🌟';position:absolute;right:16px;top:10px;font-size:6rem;opacity:.08;line-height:1;pointer-events:none;}
+.rep-cover-top::after{content:'';position:absolute;bottom:-30px;left:0;right:0;height:60px;background:white;border-radius:50% 50% 0 0;}
+.cov-brand{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:20px;}
+.cov-avatar{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin-bottom:14px;}
+.cov-name{font-family:var(--display);font-size:1.85rem;font-weight:700;line-height:1.2;margin-bottom:8px;}
+.cov-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem;opacity:.8;}
+.cov-meta span{display:flex;align-items:center;gap:5px;}
+.rep-cover-bot{background:white;padding:18px 24px;display:flex;flex-wrap:wrap;gap:8px;border:2px solid var(--sky-lt);border-top:none;border-radius:0 0 var(--radius) var(--radius);}
+.cov-tag{padding:5px 12px;border-radius:20px;font-size:.73rem;font-weight:700;border:2px solid transparent;}
+.ct-sky{background:var(--sky-lt);color:var(--sky-dk);border-color:var(--sky-lt);}
+.ct-sun{background:var(--sun-lt);color:#92400e;border-color:var(--sun-lt);}
+.ct-leaf{background:var(--leaf-lt);color:#065f46;border-color:var(--leaf-lt);}
+.ct-violet{background:var(--violet-lt);color:#4c1d95;border-color:var(--violet-lt);}
+.ct-pink{background:var(--pink-lt);color:#9d174d;border-color:var(--pink-lt);}
+.ct-coral{background:var(--coral-lt);color:#9a3412;border-color:var(--coral-lt);}
+.rep-sec-head{display:flex;align-items:center;gap:10px;margin:24px 0 12px;font-family:var(--display);font-size:.95rem;font-weight:700;color:var(--sky-dk);}
+.rep-sec-head .sh-em{font-size:1.4rem;}
+.rep-sec-head::after{content:'';flex:1;height:2px;background:linear-gradient(to right,var(--sky-lt),transparent);border-radius:2px;}
+.r-block{background:white;border:2px solid var(--sky-lt);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow-sm);overflow:hidden;position:relative;}
+.r-block.sun-border{border-color:#fde68a;}
+.r-block.leaf-border{border-color:#a7f3d0;}
+.r-block.rose-border{border-color:#fca5a5;}
+.r-block.violet-border{border-color:#ddd6fe;}
+.r-block.pink-border{border-color:#fbcfe8;}
+.r-block.coral-border{border-color:#fdba74;}
+.r-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px dashed var(--sky-lt);}
+.r-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.ri-sky{background:var(--sky-lt);color:var(--sky-dk);}
+.ri-sun{background:var(--sun-lt);color:var(--coral);}
+.ri-leaf{background:var(--leaf-lt);color:var(--leaf);}
+.ri-rose{background:var(--rose-lt);color:var(--rose);}
+.ri-violet{background:var(--violet-lt);color:var(--violet);}
+.ri-pink{background:var(--pink-lt);color:var(--pink);}
+.ri-coral{background:var(--coral-lt);color:var(--coral);}
+.r-title{font-family:var(--display);font-size:1rem;font-weight:700;color:var(--sky-dk);flex:1;}
+.r-num{font-size:.7rem;font-weight:800;color:var(--ink-soft);opacity:.3;letter-spacing:.05em;}
+.r-text{font-size:.9rem;line-height:1.75;color:var(--ink-soft);}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:.75rem;font-weight:700;}
+.t-sky{background:var(--sky-lt);color:var(--sky-dk);}
+.t-sun{background:var(--sun-lt);color:#92400e;}
+.t-leaf{background:var(--leaf-lt);color:#065f46;}
+.t-rose{background:var(--rose-lt);color:#991b1b;}
+.t-violet{background:var(--violet-lt);color:#4c1d95;}
+.t-pink{background:var(--pink-lt);color:#9d174d;}
+.t-coral{background:var(--coral-lt);color:#9a3412;}
+.trait-list{display:flex;flex-direction:column;gap:10px;}
+.trait-row{display:grid;grid-template-columns:120px 1fr 38px;align-items:center;gap:10px;}
+.trait-name{font-size:.82rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;}
+.trait-bar{height:10px;background:#f1f5f9;border-radius:10px;overflow:hidden;}
+.trait-fill{height:100%;border-radius:10px;transition:width 1.2s cubic-bezier(.22,1,.36,1);}
+.tf-sky{background:linear-gradient(to right,var(--sky-lt),var(--sky));}
+.tf-sun{background:linear-gradient(to right,var(--sun-lt),var(--sun));}
+.tf-leaf{background:linear-gradient(to right,var(--leaf-lt),var(--leaf));}
+.tf-violet{background:linear-gradient(to right,var(--violet-lt),var(--violet));}
+.tf-pink{background:linear-gradient(to right,var(--pink-lt),var(--pink));}
+.tf-coral{background:linear-gradient(to right,var(--coral-lt),var(--coral));}
+.trait-pct{font-size:.78rem;font-weight:800;color:var(--sky-dk);text-align:right;}
+.vakog-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.vakog-cell{text-align:center;padding:16px 8px;border-radius:var(--radius-sm);border:2px solid var(--border);background:var(--paper);transition:.3s;}
+.vakog-cell.active{background:linear-gradient(135deg,var(--sky),var(--sky-dk));border-color:var(--sky);color:white;box-shadow:0 4px 14px rgba(59,130,246,.3);}
+.vakog-cell .vc-em{font-size:1.8rem;display:block;margin-bottom:7px;}
+.vakog-cell .vc-lbl{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;}
+.vakog-cell .vc-sub{font-size:.69rem;opacity:.65;margin-top:3px;}
+/* Extended VAKOG ciri-ciri */
+.vakog-detail-box{margin-top:14px;padding:14px;border-radius:var(--radius-sm);border:2px solid var(--sky-lt);background:#f0f9ff;}
+.vakog-detail-title{font-size:.78rem;font-weight:800;color:var(--sky-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.vakog-ciri-list{display:flex;flex-wrap:wrap;gap:6px;}
+.vakog-ciri{font-size:.74rem;background:white;border:1.5px solid var(--sky-lt);border-radius:20px;padding:4px 10px;color:var(--ink-soft);font-weight:600;}
+/* Learning tips */
+.learn-tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px;}
+.learn-tip{padding:8px 10px;border-radius:var(--radius-xs);background:var(--sky-lt);border:1.5px solid rgba(59,130,246,.2);font-size:.76rem;font-weight:700;color:var(--sky-dk);display:flex;align-items:center;gap:6px;}
+.brain-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.brain-card{padding:18px;border-radius:var(--radius-sm);border:2px solid var(--border);text-align:center;transition:.3s;}
+.brain-card.dom-left{background:linear-gradient(135deg,var(--sky),var(--sky-dk));color:white;border-color:transparent;box-shadow:0 4px 14px rgba(59,130,246,.25);}
+.brain-card.dom-right{background:linear-gradient(135deg,var(--sun),var(--coral));color:white;border-color:transparent;box-shadow:0 4px 14px rgba(245,158,11,.25);}
+.brain-card.recessive{background:#f8fafc;opacity:.6;}
+.brain-pct{font-family:var(--display);font-size:2.2rem;font-weight:700;display:block;}
+.brain-lbl{font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.85;}
+/* Brain detail traits */
+.brain-traits-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.brain-trait-box{padding:14px;border-radius:var(--radius-sm);}
+.brain-trait-box.left-box{background:var(--sky-lt);border:2px solid rgba(59,130,246,.2);}
+.brain-trait-box.right-box{background:var(--sun-lt);border:2px solid rgba(245,158,11,.2);}
+.btt-title{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.btt-title.left-t{color:var(--sky-dk);}
+.btt-title.right-t{color:#92400e;}
+.btt-item{font-size:.78rem;color:var(--ink-soft);font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:5px;line-height:1.3;}
+.btt-item:last-child{margin-bottom:0;}
+.zone-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.25rem;font-weight:700;padding:10px 22px;border-radius:50px;background:linear-gradient(135deg,var(--sky-dk),var(--violet));color:white;margin-bottom:12px;box-shadow:0 4px 14px rgba(59,130,246,.25);}
+.career-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.career-pill{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--radius-sm);background:var(--sky-lt);color:var(--sky-dk);font-size:.8rem;font-weight:700;border:2px solid transparent;transition:.2s;}
+.career-pill:hover{border-color:var(--sky);}
+.psych-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.psych-cell{padding:14px;background:var(--paper);border-radius:var(--radius-sm);border:2px solid var(--border);}
+.psych-lbl{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.psych-val{font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--sky-dk);}
+.psych-val.good{color:var(--leaf);}
+.psych-val.warn{color:var(--rose);}
+.psych-val.mid{color:var(--sun);}
+.sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.sw-box{border-radius:var(--radius-sm);padding:14px;}
+.sw-box.str{background:var(--leaf-lt);border:2px solid #a7f3d0;}
+.sw-box.dev{background:var(--sun-lt);border:2px solid #fde68a;}
+.sw-title{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.sw-title.str{color:#065f46;}
+.sw-title.dev{color:#92400e;}
+.sw-item{display:flex;align-items:flex-start;gap:7px;font-size:.84rem;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.3;}
+.sw-item:last-child{margin-bottom:0;}
+/* Multiple Intelligence Report */
+.mi-report-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px;}
+.mi-report-card{padding:14px 10px;border-radius:var(--radius-sm);border:2px solid var(--border);background:white;text-align:center;transition:.2s;}
+.mi-report-card.highlighted{background:linear-gradient(135deg,var(--violet-lt),var(--sky-lt));border-color:var(--violet);}
+.mi-report-em{font-size:1.6rem;display:block;margin-bottom:5px;}
+.mi-report-name{font-size:.76rem;font-weight:800;color:var(--ink);line-height:1.3;}
+.mi-report-bar{height:6px;background:#f1f5f9;border-radius:6px;overflow:hidden;margin:6px 0 3px;}
+.mi-report-fill{height:100%;border-radius:6px;background:linear-gradient(to right,var(--violet-lt),var(--violet));transition:width 1s cubic-bezier(.22,1,.36,1);}
+.mi-report-pct{font-size:.7rem;font-weight:700;color:var(--ink-soft);}
+.approach-grid{display:grid;gap:10px;}
+.approach-card{display:flex;gap:12px;padding:14px;border-radius:var(--radius-sm);border:2px solid var(--sky-lt);background:white;}
+.approach-em{font-size:1.8rem;flex-shrink:0;line-height:1;padding-top:2px;}
+.approach-body{flex:1;}
+.approach-title{font-weight:800;font-size:.88rem;color:var(--sky-dk);margin-bottom:3px;}
+.approach-desc{font-size:.82rem;color:var(--ink-soft);line-height:1.5;}
+.ekskul-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+.ekskul-card{border-radius:var(--radius-sm);padding:14px 10px;text-align:center;border:2px solid var(--border);background:white;transition:.2s;cursor:default;}
+.ekskul-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.ekskul-em{font-size:2rem;display:block;margin-bottom:6px;}
+.ekskul-name{font-size:.78rem;font-weight:800;color:var(--ink);line-height:1.3;}
+.ekskul-why{font-size:.7rem;color:var(--ink-soft);margin-top:3px;line-height:1.3;}
+.mapel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;}
+.mapel-card{border-radius:var(--radius-sm);padding:14px 10px;border:2px solid var(--border);background:white;transition:.2s;}
+.mapel-card:hover{transform:translateY(-2px);}
+.mapel-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.mapel-em{font-size:1.5rem;}
+.mapel-name{font-size:.82rem;font-weight:800;color:var(--ink);}
+.mapel-bar{height:6px;background:#f1f5f9;border-radius:6px;overflow:hidden;margin-bottom:4px;}
+.mapel-fill{height:100%;border-radius:6px;transition:width 1.2s cubic-bezier(.22,1,.36,1);}
+.mapel-pct{font-size:.72rem;font-weight:700;color:var(--ink-soft);text-align:right;}
+.alert{display:flex;gap:11px;padding:12px 14px;border-radius:var(--radius-sm);margin-bottom:8px;font-size:.87rem;line-height:1.5;}
+.alert-rose{background:var(--rose-lt);color:#7f1d1d;border-left:4px solid var(--rose);}
+.alert-leaf{background:var(--leaf-lt);color:#064e3b;border-left:4px solid var(--leaf);}
+.alert-sky{background:var(--sky-lt);color:var(--sky-dk);border-left:4px solid var(--sky);}
+.alert-sun{background:var(--sun-lt);color:#78350f;border-left:4px solid var(--sun);}
+.alert i,.alert .al-em{flex-shrink:0;margin-top:2px;}
+.therapy-box{background:linear-gradient(135deg,var(--leaf-lt),#a7f3d0);border:2px solid #6ee7b7;border-radius:var(--radius);padding:18px 20px;}
+.therapy-item{display:flex;gap:11px;margin-bottom:10px;font-size:.88rem;line-height:1.6;color:#064e3b;}
+.therapy-item:last-child{margin-bottom:0;}
+.therapy-num{width:26px;height:26px;border-radius:50%;background:var(--leaf);color:white;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:800;flex-shrink:0;margin-top:1px;}
+.info-chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;background:white;border:2px solid var(--sky-lt);padding:4px 12px;border-radius:20px;color:var(--ink-soft);font-weight:600;}
+.rep-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.rep-actions .btn{flex:1;min-width:120px;}
+.mot-footer{text-align:center;margin-top:24px;padding:20px;border-radius:var(--radius);background:linear-gradient(135deg,var(--sky-lt),var(--violet-lt));border:2px solid #c7d2fe;}
+.mot-footer .mf-em{font-size:2rem;display:block;margin-bottom:8px;}
+.mot-footer p{font-size:.88rem;font-weight:700;color:var(--sky-dk);line-height:1.5;}
+/* Brain Balance meter */
+.brain-balance-meter{margin-top:14px;padding:14px;background:var(--paper);border-radius:var(--radius-sm);border:2px solid var(--border);}
+.bbm-title{font-size:.76rem;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+.bbm-bar{height:14px;border-radius:10px;background:linear-gradient(to right,var(--sky),var(--violet));position:relative;overflow:hidden;}
+.bbm-bar-inner{height:100%;background:var(--sky-dk);transition:width 1s;}
+.bbm-labels{display:flex;justify-content:space-between;margin-top:4px;font-size:.7rem;font-weight:700;}
+.bbm-labels span:first-child{color:var(--sky-dk);}
+.bbm-labels span:last-child{color:var(--coral);}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  html,body{background:white!important;font-size:11px;margin:0!important;padding:0!important;}
+  body::before{display:none!important;}
+  .header,.progress-wrap,.nav-row,.rep-actions,.no-print{display:none!important;}
+  .container{padding:8px!important;max-width:100%!important;}
+  /* Sembunyikan SEMUA step, lalu tampilkan hanya step-7 (laporan) */
+  .step-panel{display:none!important;}
+  .step-panel#step-7{display:block!important;}
+  /* Card & block styling untuk print */
+  .r-block{break-inside:avoid;box-shadow:none!important;border:1.5px solid #ddd!important;margin-bottom:10px!important;}
+  .rep-cover{break-inside:avoid;box-shadow:none!important;}
+  .card{box-shadow:none!important;}
+  /* Background colors untuk print */
+  .rep-cover-top{background:#1e3a8a!important;-webkit-print-color-adjust:exact!important;}
+  .rep-cover-top .cov-name,.rep-cover-top .cov-brand,.rep-cover-top .cov-meta{color:white!important;}
+  .vakog-cell.active{background:#1e3a8a!important;color:white!important;}
+  .brain-card.dom-left{background:#1e3a8a!important;color:white!important;}
+  .brain-card.dom-right{background:#d97706!important;color:white!important;}
+  .zone-badge{background:#1e3a8a!important;color:white!important;}
+  .therapy-box{background:#d1fae5!important;}
+  .sw-box.str{background:#d1fae5!important;}
+  .sw-box.dev{background:#fef3c7!important;}
+  .brain-trait-box.left-box{background:#dbeafe!important;}
+  .brain-trait-box.right-box{background:#fef3c7!important;}
+  .vakog-detail-box{background:#f0f9ff!important;}
+  .mot-footer{background:#dbeafe!important;border:1.5px solid #93c5fd!important;}
+  .rep-cover-bot{border:1.5px solid #ddd!important;}
+  /* Gradient bars tetap terlihat */
+  .trait-fill,.mi-report-fill,.mapel-fill{-webkit-print-color-adjust:exact!important;}
+  .tf-sky{background:linear-gradient(to right,#bfdbfe,#3b82f6)!important;}
+  .tf-leaf{background:linear-gradient(to right,#a7f3d0,#10b981)!important;}
+  .tf-violet{background:linear-gradient(to right,#ede9fe,#8b5cf6)!important;}
+  .tf-sun{background:linear-gradient(to right,#fef3c7,#f59e0b)!important;}
+  .tf-pink{background:linear-gradient(to right,#fce7f3,#ec4899)!important;}
+  .tf-coral{background:linear-gradient(to right,#ffedd5,#f97316)!important;}
+  .mi-report-fill{background:linear-gradient(to right,#ede9fe,#8b5cf6)!important;}
+  /* Page break hints */
+  .rep-sec-head{break-before:auto;break-after:avoid;}
+  h2,h3{break-after:avoid;}
+  .r-block.leaf-border,.r-block.rose-border{break-inside:avoid;}
+  /* Alert colors */
+  .alert-rose{background:#fee2e2!important;border-left:4px solid #ef4444!important;}
+  .alert-leaf{background:#d1fae5!important;border-left:4px solid #10b981!important;}
+  .alert-sky{background:#dbeafe!important;border-left:4px solid #3b82f6!important;}
+  .alert-sun{background:#fef3c7!important;border-left:4px solid #f59e0b!important;}
+  /* Tags & pills */
+  .cov-tag,.tag,.career-pill,.vakog-ciri,.info-chip{-webkit-print-color-adjust:exact!important;}
+  .ct-sky{background:#dbeafe!important;color:#1d4ed8!important;}
+  .ct-sun{background:#fef3c7!important;color:#92400e!important;}
+  .ct-leaf{background:#d1fae5!important;color:#065f46!important;}
+  .ct-violet{background:#ede9fe!important;color:#4c1d95!important;}
+  .ct-coral{background:#ffedd5!important;color:#9a3412!important;}
+  /* Approach cards */
+  .approach-card{border:1.5px solid #dbeafe!important;}
+  /* Ekskul & mapel cards */
+  .ekskul-card,.mapel-card{border:1.5px solid #ddd!important;}
+  /* Rep cover bottom tags area */
+  .rep-cover-bot{background:white!important;}
+}
+@media(max-width:560px){
+  .step-title{font-size:1.55rem;}
+  .vakog-row{gap:8px;}
+  .brain-grid,.psych-grid,.sw-grid,.brain-traits-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .ekskul-grid{grid-template-columns:repeat(3,1fr);}
+  .mapel-grid{grid-template-columns:repeat(2,1fr);}
+  .nav-row,.rep-actions{flex-direction:column-reverse;}
+  .btn-outline{order:-1;}
+  .trait-row{grid-template-columns:110px 1fr 34px;}
+  .jenjang-row{gap:8px;}
+  .brain-quiz-grid{grid-template-columns:1fr;}
+  .mi-grid{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">🧠</div>
+    <div class="logo-text">A-TBK <span>ANHAR</span></div>
+    <div class="badge-v">Pro v7</div>
+  </div>
+  <div class="header-right"><i class="fa-solid fa-graduation-cap"></i> Asesmen Pelajar SD–SMA</div>
+</header>
+
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-steps">
+    <div class="ps-item active" id="psi1"><div class="ps-dot">✏️</div><div class="ps-label">Data<br>Diri</div></div>
+    <div class="ps-item" id="psi2"><div class="ps-dot">🔍</div><div class="ps-label">Observasi<br>Tulisan</div></div>
+    <div class="ps-item" id="psi3"><div class="ps-dot">🔬</div><div class="ps-label">Analisa<br>Detail</div></div>
+    <div class="ps-item" id="psi4"><div class="ps-dot">📋</div><div class="ps-label">Kuesioner<br>Diri</div></div>
+    <div class="ps-item" id="psi5"><div class="ps-dot">🏆</div><div class="ps-label">Kecerdasan<br>Majemuk</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- STEP 1 — DATA PESERTA -->
+<div id="step-1" class="step-panel active">
+  <div class="step-hero">
+    <span class="step-emoji">👋</span>
+    <div class="step-title">Halo! Siapa Namamu?</div>
+    <p class="step-desc">Isi data diri dulu ya, supaya laporan hasil asesmen bisa dibuat khusus untukmu! 😊</p>
+  </div>
+  <div class="card">
+    <div class="card-label"><div class="cl-icon"><i class="fa-solid fa-id-card"></i></div> Data Identitas</div>
+    <div class="form-group">
+      <label class="form-label">Nama Lengkap ✨</label>
+      <div class="input-wrap"><i class="inp-icon fa-solid fa-user"></i><input type="text" id="studentName" class="form-input" placeholder="Tulis nama lengkapmu di sini..."></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nomor HP / WhatsApp 📱</label>
+      <div class="input-wrap"><i class="inp-icon fa-solid fa-phone"></i><input type="tel" id="studentPhone" class="form-input" placeholder="Contoh: 08123456789"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Usia 🎂</label>
+        <div class="input-wrap"><i class="inp-icon fa-solid fa-cake-candles"></i><input type="number" id="studentAge" class="form-input" placeholder="Usiamu" min="6" max="25"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jenis Kelamin</label>
+        <select id="studentGender" class="form-input"><option value="Laki-laki">♂ Laki-laki</option><option value="Perempuan">♀ Perempuan</option></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Asal Sekolah 🏫</label>
+      <div class="input-wrap"><i class="inp-icon fa-solid fa-school"></i><input type="text" id="schoolName" class="form-input" placeholder="Nama sekolah atau instansimu"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kelas / Jenjang Pendidikan 📚</label>
+      <div class="jenjang-row">
+        <label class="jenjang-pill" id="jp-sd" onclick="setJenjang('SD',this)"><input type="radio" name="jenjang" value="SD"><span class="jenjang-emoji">🏡</span><span class="jenjang-label">SD</span></label>
+        <label class="jenjang-pill" id="jp-smp" onclick="setJenjang('SMP',this)"><input type="radio" name="jenjang" value="SMP"><span class="jenjang-emoji">📐</span><span class="jenjang-label">SMP</span></label>
+        <label class="jenjang-pill" id="jp-sma" onclick="setJenjang('SMA',this)"><input type="radio" name="jenjang" value="SMA"><span class="jenjang-emoji">🎓</span><span class="jenjang-label">SMA/SMK</span></label>
+        <label class="jenjang-pill" id="jp-lain" onclick="setJenjang('Lainnya',this)"><input type="radio" name="jenjang" value="Lainnya"><span class="jenjang-emoji">🌟</span><span class="jenjang-label">Lainnya</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sky" onclick="goTo(2)">Lanjut Yuk! <i class="fa-solid fa-arrow-right"></i></button></div>
+</div>
+
+<!-- STEP 2 — GRAFOLOGI VISUAL -->
+<div id="step-2" class="step-panel">
+  <div class="step-hero">
+    <span class="step-emoji">🔍</span>
+    <div class="step-title">Lihat Tulisan Tangannya!</div>
+    <p class="step-desc">Upload foto tulisan tangan, lalu pilih yang paling cocok. Tidak ada jawaban salah! 😄</p>
+  </div>
+  <label for="fileInput" class="upload-zone" id="uploadZone">
+    <img id="previewImage" src="" alt="Preview">
+    <div id="uploadPlaceholder"><span class="upload-emoji">📷</span><div class="upload-text">Tap di sini untuk Upload Foto Tulisan Tangan</div><div class="upload-sub">Format JPG atau PNG · Opsional · Untuk referensi visual</div></div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none">
+  </label>
+  <div class="card">
+    <div class="card-label"><div class="cl-icon"><i class="fa-solid fa-ruler-combined"></i></div> A. Bentuk &amp; Ukuran Tulisan</div>
+    <div class="opt-section-label">1. Seberapa besar ukuran hurufnya?</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="size" value="kecil"><div class="opt-em">🔬</div><div class="opt-body"><div class="opt-main">Kecil &amp; Rapi</div><div class="opt-hint">Huruf kecil-kecil tapi teratur → Teliti, fokus, suka berpikir sendiri</div></div></label>
+      <label class="opt-card"><input type="radio" name="size" value="besar"><div class="opt-em">🦁</div><div class="opt-body"><div class="opt-main">Besar &amp; Lebar</div><div class="opt-hint">Huruf besar dan memakan banyak ruang → Percaya diri, suka tampil, mudah bergaul</div></div></label>
+      <label class="opt-card"><input type="radio" name="size" value="variasi"><div class="opt-em">🌊</div><div class="opt-body"><div class="opt-main">Tidak Konsisten / Bervariasi</div><div class="opt-hint">Kadang besar kadang kecil → Mood mudah berubah, spontan, kreatif</div></div></label>
+    </div>
+    <div class="opt-section-label">2. Ke mana arah kemiringannya?</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="slant" value="kiri"><div class="opt-em">⬅️</div><div class="opt-body"><div class="opt-main">Miring ke Kiri</div><div class="opt-hint">Tulisan condong ke kiri → Suka menyimpan perasaan, pemikir</div></div></label>
+      <label class="opt-card"><input type="radio" name="slant" value="tegak"><div class="opt-em">⬆️</div><div class="opt-body"><div class="opt-main">Tegak / Lurus</div><div class="opt-hint">Tulisan berdiri lurus → Logis, objektif, mandiri</div></div></label>
+      <label class="opt-card"><input type="radio" name="slant" value="kanan"><div class="opt-em">➡️</div><div class="opt-body"><div class="opt-main">Miring ke Kanan</div><div class="opt-hint">Tulisan condong ke kanan → Ekspresif, hangat, suka berteman</div></div></label>
+    </div>
+    <div class="opt-section-label">3. Seberapa jauh jarak antar kata?</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="space" value="sempit"><div class="opt-em">🤝</div><div class="opt-body"><div class="opt-main">Sempit / Rapat Sekali</div><div class="opt-hint">Kata-kata hampir berdempetan → Suka dekat dengan orang lain</div></div></label>
+      <label class="opt-card"><input type="radio" name="space" value="ideal"><div class="opt-em">✅</div><div class="opt-body"><div class="opt-main">Ideal / Normal</div><div class="opt-hint">Jarak antar kata cukup teratur → Hubungan sosial yang sehat</div></div></label>
+      <label class="opt-card"><input type="radio" name="space" value="lebar"><div class="opt-em">🏔️</div><div class="opt-body"><div class="opt-main">Lebar / Jauh</div><div class="opt-hint">Kata-kata berjauhan → Suka punya ruang sendiri, mandiri</div></div></label>
+    </div>
+  </div>
+  <div class="card sun-top">
+    <div class="card-label sun"><div class="cl-icon"><i class="fa-solid fa-layer-group"></i></div> B. Zona Bakat Dominan</div>
+    <div class="opt-section-label">4. Bagian huruf mana yang paling menonjol?</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="zone" value="atas"><div class="opt-em">☁️</div><div class="opt-body"><div class="opt-main">Zona Atas — huruf l, t, h memanjang ke atas</div><div class="opt-hint">→ Suka berpikir, berkhayal, punya banyak ide kreatif!</div></div></label>
+      <label class="opt-card"><input type="radio" name="zone" value="tengah"><div class="opt-em">🤗</div><div class="opt-body"><div class="opt-main">Zona Tengah — huruf a, e, o terlihat penuh &amp; bulat</div><div class="opt-hint">→ Suka berteman, hangat, pandai bergaul!</div></div></label>
+      <label class="opt-card"><input type="radio" name="zone" value="bawah"><div class="opt-em">⛏️</div><div class="opt-body"><div class="opt-main">Zona Bawah — ekor g, y, j panjang ke bawah</div><div class="opt-hint">→ Pekerja keras, suka praktik nyata, tidak suka teori!</div></div></label>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-outline" onclick="goTo(1)"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+    <button class="btn btn-sky" onclick="goTo(3)">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- STEP 3 — DETAIL & RED FLAGS -->
+<div id="step-3" class="step-panel">
+  <div class="step-hero">
+    <span class="step-emoji">🔬</span>
+    <div class="step-title">Analisa Detail Huruf</div>
+    <p class="step-desc">Sekarang kita lihat detail kecil yang bisa mengungkap kepribadian unikmu! 🌟</p>
+  </div>
+  <div class="card">
+    <div class="card-label"><div class="cl-icon"><i class="fa-solid fa-microscope"></i></div> C. Detail Huruf Khusus</div>
+    <div class="opt-section-label">5. Huruf 'a' dan 'o' — ada lingkaran kecil di dalamnya?</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="q_ao" value="loop"><div class="opt-em">🔐</div><div class="opt-body"><div class="opt-main">Ada lingkaran/loop kecil di dalam</div><div class="opt-hint">→ Cenderung menyimpan rahasia, butuh kepercayaan lebih dulu</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_ao" value="terbuka"><div class="opt-em">🔓</div><div class="opt-body"><div class="opt-main">Terbuka, tidak ada loop</div><div class="opt-hint">→ Jujur, terbuka, mudah cerita ke orang lain</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_ao" value="tidak_tahu"><div class="opt-em">❓</div><div class="opt-body"><div class="opt-main">Kurang bisa dilihat jelas</div><div class="opt-hint">→ Foto kurang jelas atau tulisan terlalu kecil</div></div></label>
+    </div>
+    <div class="opt-section-label">6. Batang huruf 'd' dan 't' — bentuknya seperti apa?</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="q_dt" value="loop"><div class="opt-em">💧</div><div class="opt-body"><div class="opt-main">Melengkung / ada loop di batangnya</div><div class="opt-hint">→ Sensitif perasaannya, mudah tersinggung</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_dt" value="lurus"><div class="opt-em">🗡️</div><div class="opt-body"><div class="opt-main">Lurus &amp; bersih</div><div class="opt-hint">→ Tahan banting, terbuka menerima kritik</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_dt" value="tidak_tahu"><div class="opt-em">❓</div><div class="opt-body"><div class="opt-main">Tidak bisa ditentukan</div></div></label>
+    </div>
+    <div class="opt-section-label">7. Seberapa keras tekanan penanya?</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="q_pressure" value="ringan"><div class="opt-em">🪶</div><div class="opt-body"><div class="opt-main">Ringan &amp; tipis</div><div class="opt-hint">→ Sensitif, penuh perasaan, kadang kurang semangat</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_pressure" value="sedang"><div class="opt-em">✍️</div><div class="opt-body"><div class="opt-main">Sedang / normal</div><div class="opt-hint">→ Energi stabil, emosi terkendali</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_pressure" value="berat"><div class="opt-em">🔨</div><div class="opt-body"><div class="opt-main">Berat &amp; dalam</div><div class="opt-hint">→ Penuh semangat dan energi, ambisius!</div></div></label>
+    </div>
+  </div>
+  <div class="card rose-top">
+    <div class="card-label rose"><div class="cl-icon"><i class="fa-solid fa-triangle-exclamation"></i></div> D. Tanda-tanda Perhatian Khusus</div>
+    <p style="font-size:.82rem;color:var(--ink-soft);margin-bottom:12px;">⚠️ Centang jika kamu melihat tanda ini di tulisan:</p>
+    <div class="opt-group">
+      <label class="opt-card warn-opt"><input type="checkbox" id="flag_margin"><div class="opt-em">⏪</div><div class="opt-body"><div class="opt-main">Margin kiri sangat sempit atau tidak ada</div><div class="opt-hint">→ Mungkin masih terikat peristiwa masa lalu</div></div></label>
+      <label class="opt-card warn-opt"><input type="checkbox" id="flag_baseline"><div class="opt-em">📉</div><div class="opt-body"><div class="opt-main">Garis tulisan turun ke bawah</div><div class="opt-hint">→ Mungkin sedang lelah atau kurang semangat</div></div></label>
+      <label class="opt-card warn-opt"><input type="checkbox" id="flag_heavy"><div class="opt-em">⚡</div><div class="opt-body"><div class="opt-main">Tulisan sangat tebal &amp; bergerigi</div><div class="opt-hint">→ Mungkin ada emosi yang perlu disalurkan</div></div></label>
+      <label class="opt-card warn-opt"><input type="checkbox" id="flag_crush"><div class="opt-em">😤</div><div class="opt-body"><div class="opt-main">Huruf-huruf saling bertumpuk / berdesakan</div><div class="opt-hint">→ Pikiran mungkin sedang penuh dan sesak</div></div></label>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-outline" onclick="goTo(2)"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+    <button class="btn btn-sky" onclick="goTo(4)">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- STEP 4 — KUESIONER + DOMINASI OTAK -->
+<div id="step-4" class="step-panel">
+  <div class="step-hero">
+    <span class="step-emoji">🧠</span>
+    <div class="step-title">Kuis Tentang Dirimu!</div>
+    <p class="step-desc">Jawab jujur ya! Tidak ada jawaban yang salah. Semua jawaban membantu memahami potensimu! 💪</p>
+  </div>
+
+  <!-- E. Cara Belajar -->
+  <div class="card">
+    <div class="card-label"><div class="cl-icon"><i class="fa-solid fa-lightbulb"></i></div> E. Cara Belajarku</div>
+    <div class="opt-section-label">8. Cara paling mudah aku bisa memahami pelajaran baru:</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="q_learn" value="Visual"><div class="opt-em">👁️</div><div class="opt-body"><div class="opt-main">Lihat gambar, diagram, video, atau tulisan</div><div class="opt-hint">→ Gaya belajar Visual</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_learn" value="Auditory"><div class="opt-em">👂</div><div class="opt-body"><div class="opt-main">Dengar penjelasan guru atau diskusi bareng teman</div><div class="opt-hint">→ Gaya belajar Auditory</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_learn" value="Kinesthetic"><div class="opt-em">🙌</div><div class="opt-body"><div class="opt-main">Langsung coba praktik dan gerak-gerak</div><div class="opt-hint">→ Gaya belajar Kinestetik</div></div></label>
+    </div>
+  </div>
+
+  <!-- F. Dominasi Otak — 7 Pertanyaan -->
+  <div class="card sun-top">
+    <div class="card-label sun"><div class="cl-icon"><i class="fa-solid fa-brain"></i></div> F. Tes Dominasi Otak (7 Pertanyaan)</div>
+    <div class="alert alert-sun" style="margin-bottom:14px;"><span class="al-em">💡</span><span>Pilih jawaban yang paling <b>jujur</b> mencerminkan kebiasaanmu sehari-hari ya!</span></div>
+
+    <div class="opt-section-label">9. Kalau harus ambil keputusan penting, kamu lebih pakai:</div>
+    <div class="brain-quiz-grid">
+      <label class="brain-quiz-card"><input type="radio" name="bq1" value="kiri"><span class="bqc-em">🧮</span><div class="bqc-main">Logika &amp; Analisa</div><div class="bqc-sub">Cari fakta dulu</div></label>
+      <label class="brain-quiz-card"><input type="radio" name="bq1" value="kanan"><span class="bqc-em">💖</span><div class="bqc-main">Firasat &amp; Perasaan</div><div class="bqc-sub">Ikuti kata hati</div></label>
+    </div>
+
+    <div class="opt-section-label">10. Kamar atau mejamu biasanya:</div>
+    <div class="brain-quiz-grid">
+      <label class="brain-quiz-card"><input type="radio" name="bq2" value="kiri"><span class="bqc-em">📐</span><div class="bqc-main">Rapi &amp; Teratur</div><div class="bqc-sub">Semua ada tempatnya</div></label>
+      <label class="brain-quiz-card"><input type="radio" name="bq2" value="kanan"><span class="bqc-em">🌀</span><div class="bqc-main">Agak Berantakan</div><div class="bqc-sub">Tapi tahu di mana semua barang</div></label>
+    </div>
+
+    <div class="opt-section-label">11. Kalau waktu luang, kamu lebih suka:</div>
+    <div class="brain-quiz-grid">
+      <label class="brain-quiz-card"><input type="radio" name="bq3" value="kiri"><span class="bqc-em">📚</span><div class="bqc-main">Baca Buku / Belajar</div><div class="bqc-sub">Tambah wawasan</div></label>
+      <label class="brain-quiz-card"><input type="radio" name="bq3" value="kanan"><span class="bqc-em">🏠</span><div class="bqc-main">Kunjungi / Chat Teman</div><div class="bqc-sub">Ngobrol &amp; bersosialisasi</div></label>
+    </div>
+
+    <div class="opt-section-label">12. Kamu tidak suka kalau orang lain datang terlambat:</div>
+    <div class="brain-quiz-grid">
+      <label class="brain-quiz-card"><input type="radio" name="bq4" value="kiri"><span class="bqc-em">⏰</span><div class="bqc-main">Iya, sangat tidak suka</div><div class="bqc-sub">Waktu sangat berharga</div></label>
+      <label class="brain-quiz-card"><input type="radio" name="bq4" value="kanan"><span class="bqc-em">😌</span><div class="bqc-main">Santai, tidak masalah</div><div class="bqc-sub">Yang penting datang</div></label>
+    </div>
+
+    <div class="opt-section-label">13. Tanpa lihat jam, kamu bisa perkirakan sudah jam berapa:</div>
+    <div class="brain-quiz-grid">
+      <label class="brain-quiz-card"><input type="radio" name="bq5" value="kanan"><span class="bqc-em">🔮</span><div class="bqc-main">Bisa, cukup akurat</div><div class="bqc-sub">Punya sense of time alami</div></label>
+      <label class="brain-quiz-card"><input type="radio" name="bq5" value="kiri"><span class="bqc-em">❓</span><div class="bqc-main">Sulit, sering meleset</div><div class="bqc-sub">Perlu lihat jam terus</div></label>
+    </div>
+
+    <div class="opt-section-label">14. Warna yang paling kamu suka:</div>
+    <div class="brain-quiz-grid">
+      <label class="brain-quiz-card"><input type="radio" name="bq6" value="kiri"><span class="bqc-em">🌫️</span><div class="bqc-main">Warna Teduh / Netral</div><div class="bqc-sub">Putih, abu, navy, hitam</div></label>
+      <label class="brain-quiz-card"><input type="radio" name="bq6" value="kanan"><span class="bqc-em">🌈</span><div class="bqc-main">Warna Cerah / Terang</div><div class="bqc-sub">Merah, kuning, oranye, pink</div></label>
+    </div>
+
+    <div class="opt-section-label">15. Kalau kerja kelompok, kamu biasanya jadi:</div>
+    <div class="opt-group">
+      <label class="opt-card"><input type="radio" name="q_role" value="Pemimpin"><div class="opt-em">👑</div><div class="opt-body"><div class="opt-main">Ketua / Pemimpin — yang memimpin dan ngatur</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_role" value="Eksekutor"><div class="opt-em">⚙️</div><div class="opt-body"><div class="opt-main">Pelaksana — yang ngerjain tugasnya dengan serius</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_role" value="Mediator"><div class="opt-em">🕊️</div><div class="opt-body"><div class="opt-main">Penengah — yang jaga suasana tetap rukun</div></div></label>
+      <label class="opt-card"><input type="radio" name="q_role" value="Kreator"><div class="opt-em">💡</div><div class="opt-body"><div class="opt-main">Penggagas — yang sering punya ide-ide seru</div></div></label>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-outline" onclick="goTo(3)"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+    <button class="btn btn-sky" onclick="goTo(5)">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- STEP 5 — MULTIPLE INTELLIGENCE -->
+<div id="step-5" class="step-panel">
+  <div class="step-hero">
+    <span class="step-emoji">🏆</span>
+    <div class="step-title">Kecerdasanmu yang Istimewa!</div>
+    <p class="step-desc">Pilih <b>maksimal 3 kecerdasan</b> yang paling terasa kuat dalam dirimu. Setiap orang punya kombinasi uniknya sendiri! ✨</p>
+  </div>
+
+  <div class="card violet-top">
+    <div class="card-label violet"><div class="cl-icon"><i class="fa-solid fa-star"></i></div> G. 7 Kecerdasan Majemuk (Multiple Intelligence)</div>
+    <div class="alert alert-sky" style="margin-bottom:14px;"><span class="al-em">🎯</span><span>Pilih <b>1 sampai 3</b> kecerdasan yang paling menggambarkan dirimu. Tidak ada yang benar atau salah!</span></div>
+    <div style="text-align:center;margin-bottom:14px;"><span class="mi-counter" id="miCounter">0 / 3 dipilih</span></div>
+    <div class="mi-grid" id="miGrid">
+      <div class="mi-card" onclick="toggleMI(this,'Musical')">
+        <input type="checkbox" name="mi" value="Musical">
+        <span class="mi-em">🎵</span><div class="mi-name">Kecerdasan Musikal</div><div class="mi-hint">Suka nyanyi, main musik, ritme</div>
+      </div>
+      <div class="mi-card" onclick="toggleMI(this,'Interpersonal')">
+        <input type="checkbox" name="mi" value="Interpersonal">
+        <span class="mi-em">👤</span><div class="mi-name">Kecerdasan Interpersonal</div><div class="mi-hint">Mengenal diri, tahu kelebihan &amp; kelemahan</div>
+      </div>
+      <div class="mi-card" onclick="toggleMI(this,'Intrapersonal')">
+        <input type="checkbox" name="mi" value="Intrapersonal">
+        <span class="mi-em">👥</span><div class="mi-name">Kecerdasan Sosial</div><div class="mi-hint">Pandai bergaul, bijak, empati tinggi</div>
+      </div>
+      <div class="mi-card" onclick="toggleMI(this,'Mathematical')">
+        <input type="checkbox" name="mi" value="Mathematical">
+        <span class="mi-em">🔢</span><div class="mi-name">Kecerdasan Matematik</div><div class="mi-hint">Berhitung, mengukur, memprediksi</div>
+      </div>
+      <div class="mi-card" onclick="toggleMI(this,'Language')">
+        <input type="checkbox" name="mi" value="Language">
+        <span class="mi-em">📖</span><div class="mi-name">Kecerdasan Bahasa</div><div class="mi-hint">Linguistik, adaptasi bahasa, dialek</div>
+      </div>
+      <div class="mi-card" onclick="toggleMI(this,'Logical')">
+        <input type="checkbox" name="mi" value="Logical">
+        <span class="mi-em">🔍</span><div class="mi-name">Kecerdasan Logika</div><div class="mi-hint">Analisa mendalam, menarik kesimpulan</div>
+      </div>
+      <div class="mi-card" onclick="toggleMI(this,'Kinesthetic')">
+        <input type="checkbox" name="mi" value="Kinesthetic">
+        <span class="mi-em">🤸</span><div class="mi-name">Kecerdasan Kinestetik</div><div class="mi-hint">Gerak, olahraga, seni tari, teater</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-outline" onclick="goTo(4)"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+    <button class="btn btn-sun" onclick="doFinish()">✨ Lihat Hasilku!</button>
+  </div>
+</div>
+
+<!-- STEP 6 — LOADING -->
+<div id="step-6" class="step-panel">
+  <div class="loading-wrap">
+    <div class="loader-ring"></div>
+    <span class="loading-emoji">🔮</span>
+    <div class="loading-h">Lagi dianalisa nih...</div>
+    <p class="loading-p" id="loadingStatus">Memulai proses analisa mendalam...</p>
+    <div class="load-steps">
+      <div class="load-item" id="li1"><div class="load-dot"></div><span class="load-em">📐</span> Membaca pola tulisan tanganmu...</div>
+      <div class="load-item" id="li2"><div class="load-dot"></div><span class="load-em">🎯</span> Mendeteksi zona bakat dominanmu...</div>
+      <div class="load-item" id="li3"><div class="load-dot"></div><span class="load-em">🧠</span> Menganalisa dominasi otak 7 dimensi...</div>
+      <div class="load-item" id="li4"><div class="load-dot"></div><span class="load-em">🏆</span> Memetakan kecerdasan majemukmu...</div>
+      <div class="load-item" id="li5"><div class="load-dot"></div><span class="load-em">📚</span> Mencocokkan mapel &amp; ekskul favorit...</div>
+      <div class="load-item" id="li6"><div class="load-dot"></div><span class="load-em">⭐</span> Menyiapkan laporan lengkapmu...</div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 7 — LAPORAN HASIL -->
+<div id="step-7" class="step-panel">
+
+  <!-- COVER -->
+  <div class="rep-cover">
+    <div class="rep-cover-top">
+      <div class="cov-brand">✦ ANHAR Foundation · A-TBK Professional Report v7 · Asesmen Pelajar</div>
+      <div class="cov-avatar" id="covAvatar">👤</div>
+      <div class="cov-name" id="resName">—</div>
+      <div class="cov-meta">
+        <span>🏫 <span id="metaSchool">—</span></span>
+        <span>🎂 <span id="metaAge">—</span> tahun</span>
+        <span id="metaGenderSpan">⚡ —</span>
+        <span>📱 <span id="metaPhone">—</span></span>
+        <span>📚 <span id="metaJenjang">—</span></span>
+      </div>
+    </div>
+    <div class="rep-cover-bot" id="covTags"></div>
+  </div>
+
+  <div style="font-size:.72rem;color:var(--ink-soft);text-align:right;margin-bottom:16px;" id="resTimestamp"></div>
+
+  <!-- BAGIAN 1: KARAKTER -->
+  <div class="rep-sec-head"><span class="sh-em">🧠</span> Profil Karakter &amp; Kepribadian</div>
+
+  <div class="r-block">
+    <div class="r-header"><div class="r-icon ri-sky"><i class="fa-solid fa-user-astronaut"></i></div><div class="r-title">Kepribadian Utamamu</div><div class="r-num">01</div></div>
+    <div class="tag-row" id="resCharTags"></div>
+    <p class="r-text" id="resCharDesc"></p>
+  </div>
+
+  <div class="r-block">
+    <div class="r-header"><div class="r-icon ri-sun">⭐</div><div class="r-title">10 Dimensi Karaktermu</div><div class="r-num">02</div></div>
+    <div class="trait-list" id="traitList"></div>
+  </div>
+
+  <div class="r-block">
+    <div class="r-header"><div class="r-icon ri-leaf"><i class="fa-solid fa-shield-halved"></i></div><div class="r-title">Kekuatan &amp; Area yang Bisa Dikembangkan</div><div class="r-num">03</div></div>
+    <div class="sw-grid">
+      <div class="sw-box str"><div class="sw-title str">💪 Kekuatanmu</div><div id="resStrengths"></div></div>
+      <div class="sw-box dev"><div class="sw-title dev">🚀 Bisa Ditingkatkan</div><div id="resWeaknesses"></div></div>
+    </div>
+  </div>
+
+  <div class="r-block violet-border">
+    <div class="r-header"><div class="r-icon ri-violet">💜</div><div class="r-title">Profil Emosi &amp; Pergaulan</div><div class="r-num">04</div></div>
+    <p class="r-text" id="resEmoDesc" style="margin-bottom:14px;"></p>
+    <div class="psych-grid">
+      <div class="psych-cell"><div class="psych-lbl">🔓 Kejujuran</div><div class="psych-val" id="resHonesty">—</div></div>
+      <div class="psych-cell"><div class="psych-lbl">💧 Sensitivitas</div><div class="psych-val" id="resSensitivity">—</div></div>
+      <div class="psych-cell"><div class="psych-lbl">⚡ Energi</div><div class="psych-val" id="resEnergy">—</div></div>
+      <div class="psych-cell"><div class="psych-lbl">🤝 Keterbukaan Sosial</div><div class="psych-val" id="resSocial">—</div></div>
+    </div>
+  </div>
+
+  <div class="r-block sun-border">
+    <div class="r-header"><div class="r-icon ri-sun">🔥</div><div class="r-title">Apa yang Membuatmu Semangat?</div><div class="r-num">05</div></div>
+    <p class="r-text" id="resMotivation"></p>
+  </div>
+
+  <!-- BAGIAN 2: BAKAT & KARIER -->
+  <div class="rep-sec-head"><span class="sh-em">🎯</span> Bakat, Minat &amp; Potensi Karier</div>
+
+  <!-- 06. Gaya Belajar VAKOG DIPERKAYA -->
+  <div class="r-block">
+    <div class="r-header"><div class="r-icon ri-sky"><i class="fa-solid fa-chalkboard-user"></i></div><div class="r-title">Cara Belajarmu — Gaya VAKOG</div><div class="r-num">06</div></div>
+    <div class="vakog-row">
+      <div class="vakog-cell" id="vV"><span class="vc-em">👁️</span><div class="vc-lbl">Visual</div><div class="vc-sub">Pengamat</div></div>
+      <div class="vakog-cell" id="vA"><span class="vc-em">👂</span><div class="vc-lbl">Auditory</div><div class="vc-sub">Pendengar</div></div>
+      <div class="vakog-cell" id="vK"><span class="vc-em">🙌</span><div class="vc-lbl">Kinestetik</div><div class="vc-sub">Praktisi</div></div>
+    </div>
+    <p class="r-text" id="resLearnDesc" style="margin-bottom:12px;"></p>
+    <!-- Ciri-ciri modality -->
+    <div class="vakog-detail-box">
+      <div class="vakog-detail-title">🔎 Ciri-ciri yang Biasanya Kamu Miliki:</div>
+      <div class="vakog-ciri-list" id="vagkCiriList"></div>
+    </div>
+    <!-- Tips belajar optimal -->
+    <div style="margin-top:14px;">
+      <div style="font-size:.78rem;font-weight:800;color:var(--sky-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">📚 Cara Belajar Paling Optimal Untukmu:</div>
+      <div class="learn-tips-grid" id="learnTipsGrid"></div>
+    </div>
+  </div>
+
+  <!-- 07. Dominasi Otak DIPERKAYA -->
+  <div class="r-block sun-border">
+    <div class="r-header"><div class="r-icon ri-sun">🧠</div><div class="r-title">Dominasi Otak &amp; Zona Bakat</div><div class="r-num">07</div></div>
+    <div class="brain-grid" style="margin-bottom:14px;">
+      <div class="brain-card" id="brainLeft"><span class="brain-pct" id="pctLeft">50%</span><div class="brain-lbl">Otak Kiri 🧮<br><small>Logika · Analitis</small></div></div>
+      <div class="brain-card" id="brainRight"><span class="brain-pct" id="pctRight">50%</span><div class="brain-lbl">Otak Kanan 🎨<br><small>Kreatif · Emosi</small></div></div>
+    </div>
+    <!-- Balance Meter -->
+    <div class="brain-balance-meter">
+      <div class="bbm-title">⚖️ Tingkat Keseimbangan Otak</div>
+      <div class="bbm-bar"><div class="bbm-bar-inner" id="bbmBar" style="width:50%"></div></div>
+      <div class="bbm-labels"><span>🧮 Otak Kiri</span><span>Otak Kanan 🎨</span></div>
+      <p style="font-size:.78rem;color:var(--ink-soft);margin-top:8px;" id="brainBalanceNote"></p>
+    </div>
+    <!-- Sifat otak dominan -->
+    <div class="brain-traits-grid" style="margin-bottom:14px;">
+      <div class="brain-trait-box left-box">
+        <div class="btt-title left-t">🧮 Sifat Otak Kiri</div>
+        <div class="btt-item">📊 Analitik &amp; Sistematis</div>
+        <div class="btt-item">🎯 Realistis &amp; Faktual</div>
+        <div class="btt-item">🔢 Matematis &amp; Terukur</div>
+        <div class="btt-item">⚖️ Logis &amp; Objektif</div>
+        <div class="btt-item">📝 Part-per-part, Terstruktur</div>
+      </div>
+      <div class="brain-trait-box right-box">
+        <div class="btt-title right-t">🎨 Sifat Otak Kanan</div>
+        <div class="btt-item">✨ Intuitif &amp; Kreatif</div>
+        <div class="btt-item">💖 Emosional &amp; Berempati</div>
+        <div class="btt-item">🌈 Imajinatif &amp; Holistik</div>
+        <div class="btt-item">🧠 Long Term Memory kuat</div>
+        <div class="btt-item">🌊 Fleksibel &amp; Spontan</div>
+      </div>
+    </div>
+    <p class="r-text" id="resBrainDesc" style="margin-bottom:14px;"></p>
+    <div style="text-align:center;margin-bottom:10px;"><div class="zone-badge" id="resZoneTitle">—</div></div>
+    <p class="r-text" id="resZoneDesc" style="margin-bottom:12px;"></p>
+    <div style="font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:8px;">🎯 Karier / Profesi yang Cocok:</div>
+    <div class="career-wrap" id="resCareerGrid"></div>
+  </div>
+
+  <!-- 08. Multiple Intelligence BARU -->
+  <div class="r-block violet-border">
+    <div class="r-header"><div class="r-icon ri-violet">🏆</div><div class="r-title">Profil Kecerdasan Majemuk (Multiple Intelligence)</div><div class="r-num">08</div></div>
+    <p class="r-text" style="margin-bottom:14px;" id="resMIDesc"></p>
+    <div class="mi-report-grid" id="resMIGrid"></div>
+    <div style="margin-top:14px;" id="resMIDetail"></div>
+  </div>
+
+  <!-- 09. Peran Tim -->
+  <div class="r-block">
+    <div class="r-header"><div class="r-icon ri-sky"><i class="fa-solid fa-users"></i></div><div class="r-title">Peranmu saat Kerja Kelompok</div><div class="r-num">09</div></div>
+    <p class="r-text" id="resRoleDesc"></p>
+  </div>
+
+  <!-- BAGIAN 3: EKSKUL & MAPEL -->
+  <div class="rep-sec-head"><span class="sh-em">🏆</span> Rekomendasi Sekolah &amp; Belajar</div>
+
+  <div class="r-block coral-border">
+    <div class="r-header"><div class="r-icon ri-coral">🏅</div><div class="r-title">Ekstrakurikuler yang Cocok Untukmu!</div><div class="r-num">10</div></div>
+    <p class="r-text" style="margin-bottom:14px;" id="resEkskulDesc"></p>
+    <div class="ekskul-grid" id="resEkskulGrid"></div>
+  </div>
+
+  <div class="r-block pink-border">
+    <div class="r-header"><div class="r-icon ri-pink">📚</div><div class="r-title">Mata Pelajaran yang Mungkin Kamu Suka!</div><div class="r-num">11</div></div>
+    <p class="r-text" style="margin-bottom:14px;" id="resMapelDesc"></p>
+    <div class="mapel-grid" id="resMapelGrid"></div>
+  </div>
+
+  <!-- BAGIAN 4: UNTUK GURU -->
+  <div class="rep-sec-head"><span class="sh-em">👨‍🏫</span> Panduan untuk Guru &amp; Orang Tua</div>
+
+  <div class="r-block leaf-border">
+    <div class="r-header"><div class="r-icon ri-leaf">🎓</div><div class="r-title">Gaya Pendekatan &amp; Mengajar yang Cocok</div><div class="r-num">12</div></div>
+    <div class="alert alert-sky" style="margin-bottom:14px;"><span class="al-em">💡</span><span>Rekomendasi ini disusun berdasarkan karakter tulisan tangan, dominasi otak, kecerdasan majemuk, dan jawaban psikotes peserta.</span></div>
+    <div class="approach-grid" id="resApproachGrid"></div>
+  </div>
+
+  <!-- BAGIAN 5: PERHATIAN & TERAPI -->
+  <div class="rep-sec-head"><span class="sh-em">⚠️</span> Catatan &amp; Saran Pengembangan</div>
+
+  <div id="redFlagBlock" style="display:none;">
+    <div class="r-block rose-border">
+      <div class="r-header"><div class="r-icon ri-rose"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="r-title" style="color:var(--rose)">Tanda yang Perlu Diperhatikan</div></div>
+      <div id="resFlagsContent"></div>
+      <div class="alert alert-rose" style="margin-top:10px;margin-bottom:0;"><i class="fa-solid fa-circle-info"></i><span>Tanda-tanda di atas memerlukan perhatian dan pendampingan lebih. Disarankan berkonsultasi dengan guru BK atau psikolog sekolah.</span></div>
+    </div>
+  </div>
+
+  <div class="r-block leaf-border">
+    <div class="r-header"><div class="r-icon ri-leaf"><i class="fa-solid fa-pen-nib"></i></div><div class="r-title" style="color:var(--leaf)">Saran Grafoterapi &amp; Pengembangan Diri</div><div class="r-num">13</div></div>
+    <div class="therapy-box" id="resTherapy"></div>
+  </div>
+
+  <div class="mot-footer">
+    <span class="mf-em" id="motEmoji">🌟</span>
+    <p id="motMessage">Kamu adalah pribadi yang luar biasa dengan potensi yang besar! Terus semangat belajar dan percaya pada dirimu sendiri! 💪</p>
+  </div>
+
+  <div style="text-align:center;margin:16px 0 8px;">
+    <div class="info-chip">ℹ️ Laporan ini bersifat informatif dan edukatif, bukan diagnosis klinis.</div>
+  </div>
+
+  <div class="rep-actions no-print">
+    <button class="btn btn-outline" onclick="location.reload()">🔄 Asesmen Ulang</button>
+    <button class="btn btn-sky" onclick="doPrint()">🖨️ Cetak / Download PDF</button>
+    <a id="waLink" href="#" target="_blank" class="btn btn-leaf">💬 Konsultasi WA</a>
+  </div>
+
+</div><!-- /step-7 -->
+</div><!-- /container -->
+
+<script>
+const data = {};
+let cur = 1;
+let selectedJenjang = '';
+const TOTAL_STEPS = 7;
+
+function setJenjang(val, el) {
+  selectedJenjang = val;
+  document.querySelectorAll('.jenjang-pill').forEach(p => p.classList.remove('checked'));
+  el.classList.add('checked');
+}
+
+/* ── Multiple Intelligence toggle ── */
+function toggleMI(card, val) {
+  const cb = card.querySelector('input[type=checkbox]');
+  const selected = document.querySelectorAll('#miGrid .mi-card.selected');
+  if (!card.classList.contains('selected') && selected.length >= 3) {
+    card.style.animation = 'none';
+    card.style.borderColor = 'var(--rose)';
+    setTimeout(() => { card.style.borderColor = ''; }, 600);
+    return;
+  }
+  card.classList.toggle('selected');
+  cb.checked = card.classList.contains('selected');
+  const count = document.querySelectorAll('#miGrid .mi-card.selected').length;
+  document.getElementById('miCounter').textContent = count + ' / 3 dipilih';
+}
+
+/* ── NAVIGATION ── */
+function goTo(step) {
+  if (step > cur && !validate(cur)) return;
+  document.getElementById('step-' + cur).classList.remove('active');
+  cur = step;
+  document.getElementById('step-' + step).classList.add('active');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  [1,2,3,4,5].forEach(s => {
+    const el = document.getElementById('psi' + s);
+    if (!el) return;
+    el.className = 'ps-item';
+    if (s < cur) { el.classList.add('done'); el.querySelector('.ps-dot').textContent = '✅'; }
+    else if (s === cur && cur <= 5) el.classList.add('active');
+    else {
+      const emojis = ['✏️','🔍','🔬','📋','🏆'];
+      el.querySelector('.ps-dot').textContent = emojis[s-1];
+    }
+  });
+  document.getElementById('progressWrap').style.display = cur >= 6 ? 'none' : 'block';
+}
+
+/* ── VALIDATION ── */
+function validate(step) {
+  if (step === 1) {
+    const name = document.getElementById('studentName').value.trim();
+    const phone = document.getElementById('studentPhone').value.trim();
+    const school = document.getElementById('schoolName').value.trim();
+    if (!name) { alert('😊 Tuliskan nama lengkapmu dulu ya!'); return false; }
+    if (!phone) { alert('📱 Nomor HP perlu diisi juga ya!'); return false; }
+    if (!school) { alert('🏫 Nama sekolah atau instansi perlu diisi!'); return false; }
+    if (!selectedJenjang) { alert('📚 Pilih jenjang pendidikanmu dulu ya!'); return false; }
+    data.name = name; data.phone = phone; data.school = school;
+    data.age = document.getElementById('studentAge').value || '—';
+    data.gender = document.getElementById('studentGender').value;
+    data.jenjang = selectedJenjang;
+  }
+  if (step === 2) {
+    const sz = document.querySelector('input[name="size"]:checked');
+    const sl = document.querySelector('input[name="slant"]:checked');
+    const sp = document.querySelector('input[name="space"]:checked');
+    const zo = document.querySelector('input[name="zone"]:checked');
+    if (!sz) { alert('🔍 Pilih ukuran huruf dulu ya!'); return false; }
+    if (!sl) { alert('📐 Pilih kemiringan tulisan dulu ya!'); return false; }
+    if (!sp) { alert('📏 Pilih spasi antar kata dulu ya!'); return false; }
+    if (!zo) { alert('🎯 Pilih zona bakat dulu ya!'); return false; }
+    data.size = sz.value; data.slant = sl.value; data.space = sp.value; data.zone = zo.value;
+  }
+  if (step === 3) {
+    const ao = document.querySelector('input[name="q_ao"]:checked');
+    const dt = document.querySelector('input[name="q_dt"]:checked');
+    const prs = document.querySelector('input[name="q_pressure"]:checked');
+    if (!ao || !dt || !prs) { alert('🔬 Lengkapi semua pilihan analisa detail ya!'); return false; }
+    data.ao = ao.value; data.dt = dt.value; data.pressure = prs.value;
+    data.flags = [];
+    if (document.getElementById('flag_margin').checked) data.flags.push({key:'margin', label:'Terjebak Masa Lalu', icon:'⏪'});
+    if (document.getElementById('flag_baseline').checked) data.flags.push({key:'baseline', label:'Depresi / Kurang Semangat', icon:'📉'});
+    if (document.getElementById('flag_heavy').checked) data.flags.push({key:'heavy', label:'Emosi Tinggi / Agresif', icon:'⚡'});
+    if (document.getElementById('flag_crush').checked) data.flags.push({key:'crush', label:'Pikiran Penuh Tekanan', icon:'😤'});
+  }
+  if (step === 4) {
+    const le = document.querySelector('input[name="q_learn"]:checked');
+    const ro = document.querySelector('input[name="q_role"]:checked');
+    const bq1 = document.querySelector('input[name="bq1"]:checked');
+    const bq2 = document.querySelector('input[name="bq2"]:checked');
+    const bq3 = document.querySelector('input[name="bq3"]:checked');
+    const bq4 = document.querySelector('input[name="bq4"]:checked');
+    const bq5 = document.querySelector('input[name="bq5"]:checked');
+    const bq6 = document.querySelector('input[name="bq6"]:checked');
+    if (!le) { alert('👁️ Pilih gaya belajarmu dulu ya!'); return false; }
+    if (!bq1||!bq2||!bq3||!bq4||!bq5||!bq6) { alert('🧠 Jawab semua 6 pertanyaan tes dominasi otak ya!'); return false; }
+    if (!ro) { alert('👥 Pilih peranmu dalam kerja kelompok ya!'); return false; }
+    data.learningStyle = le.value; data.teamRole = ro.value;
+    // Hitung skor otak dari 6 pertanyaan
+    const answers = [bq1.value, bq2.value, bq3.value, bq4.value, bq5.value, bq6.value];
+    const kiriCount = answers.filter(a => a === 'kiri').length;
+    const kananCount = answers.filter(a => a === 'kanan').length;
+    data.brainScoreKiri = kiriCount;
+    data.brainScoreKanan = kananCount;
+    data.brainType = kananCount > kiriCount ? 'Perasaan' : 'Logika';
+    // pctLeft dan pctRight berdasarkan jawaban
+    data.pctLeft = Math.round((kiriCount / 6) * 100);
+    data.pctRight = Math.round((kananCount / 6) * 100);
+  }
+  if (step === 5) {
+    const selected = document.querySelectorAll('#miGrid .mi-card.selected');
+    data.multipleIntelligence = Array.from(selected).map(c => c.querySelector('input').value);
+    // boleh 0 (tidak pilih pun lanjut)
+  }
+  return true;
+}
+
+/* ── FINISH ── */
+function doFinish() {
+  if (!validate(5)) return;
+  goTo(6);
+  const phases = [
+    {id:'li1', text:'Membaca pola tulisan tanganmu...'},
+    {id:'li2', text:'Mendeteksi zona bakat dominanmu...'},
+    {id:'li3', text:'Menganalisa dominasi otak 7 dimensi...'},
+    {id:'li4', text:'Memetakan kecerdasan majemukmu...'},
+    {id:'li5', text:'Mencocokkan mapel & ekskul favorit...'},
+    {id:'li6', text:'Menyiapkan laporan lengkapmu...'},
+  ];
+  let i = 0;
+  const tick = setInterval(() => {
+    if (i > 0) document.getElementById(phases[i-1].id).classList.add('done');
+    if (i < phases.length) { document.getElementById('loadingStatus').textContent = phases[i].text; i++; }
+    else clearInterval(tick);
+  }, 700);
+  setTimeout(() => { buildReport(); goTo(7); }, phases.length * 700 + 700);
+}
+
+/* ── PRINT ── */
+function doPrint() {
+  // Pastikan step-7 (laporan) sudah aktif dan terlihat
+  document.querySelectorAll('.step-panel').forEach(p => {
+    p.style.cssText = '';
+    p.classList.remove('active');
+  });
+  const reportPanel = document.getElementById('step-7');
+  reportPanel.classList.add('active');
+  reportPanel.style.cssText = 'display:block!important';
+  cur = 7;
+
+  // Tunggu render selesai lalu print
+  setTimeout(() => {
+    window.print();
+  }, 300);
+
+  // Setelah print dialog ditutup, kembalikan tampilan
+  window.onafterprint = function() {
+    reportPanel.style.cssText = '';
+    window.onafterprint = null;
+  };
+}
+
+/* ── 10 DIMENSIONS ── */
+function compute10Dims() {
+  const s=data.size, sl=data.slant, sp=data.space, z=data.zone;
+  const ao=data.ao, dt=data.dt, pr=data.pressure;
+  const br=data.brainType, ls=data.learningStyle, tr=data.teamRole;
+  const pL=data.pctLeft||50;
+  return [
+    {name:'Percaya Diri',  icon:'🦁', fill:'tf-sky',    val: s==='besar'?88:s==='kecil'?42:62},
+    {name:'Kejujuran',     icon:'🔓', fill:'tf-leaf',   val: ao==='terbuka'?90:ao==='loop'?32:60},
+    {name:'Empati',        icon:'💖', fill:'tf-pink',   val: sl==='kanan'?88:sl==='kiri'?38:br==='Perasaan'?78:55},
+    {name:'Fokus & Teliti',icon:'🔬', fill:'tf-sky',    val: s==='kecil'?92:s==='besar'?52:66},
+    {name:'Kreativitas',   icon:'🎨', fill:'tf-violet', val: z==='atas'?90:ls==='Visual'?80:br==='Perasaan'?75:55},
+    {name:'Ketahanan',     icon:'🏔️', fill:'tf-sky',    val: pr==='berat'?85:pr==='sedang'?68:(data.flags&&data.flags.length>1)?28:52},
+    {name:'Komunikasi',    icon:'🗣️', fill:'tf-leaf',   val: sl==='kanan'?88:sp==='sempit'?78:sp==='lebar'?42:65},
+    {name:'Keterbukaan',   icon:'🚪', fill:'tf-sun',    val: sl==='kanan'?86:sl==='kiri'?28:sp==='sempit'?74:62},
+    {name:'Kepemimpinan',  icon:'👑', fill:'tf-coral',  val: tr==='Pemimpin'?92:tr==='Mediator'?65:s==='besar'?70:48},
+    {name:'Adaptasi',      icon:'🌊', fill:'tf-violet', val: s==='variasi'?82:sl==='kanan'?72:dt==='lurus'?68:54},
+  ];
+}
+
+/* ── BUILD REPORT ── */
+function buildReport() {
+  const gEm = data.gender === 'Perempuan' ? '👩' : '👨';
+  document.getElementById('covAvatar').textContent = gEm;
+  document.getElementById('resName').textContent = data.name;
+  document.getElementById('metaSchool').textContent = data.school;
+  document.getElementById('metaAge').textContent = data.age;
+  document.getElementById('metaGenderSpan').innerHTML = gEm + ' ' + data.gender;
+  document.getElementById('metaPhone').textContent = data.phone;
+  document.getElementById('metaJenjang').textContent = '📚 ' + data.jenjang;
+  document.getElementById('resTimestamp').textContent = '📅 Dibuat: ' + new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+
+  const waMsg = encodeURIComponent('Halo ANHAR Foundation, saya ' + data.name + ' (' + data.phone + ') ingin konsultasi hasil A-TBK Pro v7. Jenjang: ' + data.jenjang);
+  document.getElementById('waLink').href = 'https://api.whatsapp.com/send/?phone=6285215544115&text=' + waMsg;
+
+  const scores = compute10Dims();
+
+  /* Cover Tags */
+  const top3 = [...scores].sort((a,b)=>b.val-a.val).slice(0,3);
+  const zoneLabel = {atas:'☁️ Si Pemikir', tengah:'🤗 Si Fasilitator', bawah:'⛏️ Si Eksekutor'};
+  const learnLabel = {Visual:'👁️ Visual Learner', Auditory:'👂 Auditory Learner', Kinesthetic:'🙌 Kinestetik'};
+  const brainLabel = data.pctLeft > data.pctRight ? '🧮 Otak Kiri Dominan' : data.pctRight > data.pctLeft ? '🎨 Otak Kanan Dominan' : '⚖️ Otak Seimbang';
+  document.getElementById('covTags').innerHTML =
+    top3.map(d => '<div class="cov-tag ct-sky">' + d.icon + ' ' + d.name + '</div>').join('') +
+    '<div class="cov-tag ct-sun">' + (zoneLabel[data.zone]||'—') + '</div>' +
+    '<div class="cov-tag ct-leaf">' + (learnLabel[data.learningStyle]||'—') + '</div>' +
+    '<div class="cov-tag ct-violet">' + brainLabel + '</div>' +
+    '<div class="cov-tag ct-coral">📚 ' + data.jenjang + '</div>';
+
+  /* 01 Karakter */
+  const charMap = {
+    kecil:   {tags:[['t-sky','🔬 Teliti'],['t-sky','🧠 Pemikir'],['t-sky','🎯 Fokus']], desc:'Kamu adalah tipe yang teliti, sabar, dan suka berpikir mendalam. Kamu lebih suka menyelesaikan tugas dengan sempurna daripada cepat-cepat. Kamu punya kemampuan konsentrasi yang luar biasa!'},
+    besar:   {tags:[['t-sun','🦁 Pemberani'],['t-sun','🌟 Percaya Diri'],['t-coral','🗣️ Suka Bicara']], desc:'Kamu tipe yang penuh kepercayaan diri, suka jadi pusat perhatian, dan mudah berteman. Kamu punya energi yang besar dan suka memimpin!'},
+    variasi: {tags:[['t-pink','🌊 Dinamis'],['t-violet','🎭 Kreatif'],['t-coral','⚡ Spontan']], desc:'Kamu tipe yang kreatif, spontan, dan penuh kejutan! Mood kamu bisa naik turun, tapi itu yang bikin kamu unik dan segar.'},
+  };
+  const slantAdd = {
+    kiri:  {tag:['t-sky','🤫 Penyimpan Rahasia'], extra:' Kamu cenderung menyimpan perasaan sendiri dan butuh waktu untuk percaya kepada orang lain.'},
+    kanan: {tag:['t-leaf','💬 Ekspresif'], extra:' Kamu mudah mengungkapkan perasaan dan sangat berempati terhadap orang lain.'},
+    tegak: {tag:['t-sky','⚖️ Netral'], extra:' Kamu cenderung logis dan tidak mudah terbawa emosi — selalu berpikir dulu sebelum bertindak.'},
+  };
+  const cm = charMap[data.size]||charMap.kecil;
+  const sm = slantAdd[data.slant]||slantAdd.tegak;
+  document.getElementById('resCharTags').innerHTML = [...cm.tags, sm.tag].map(([cl,lbl]) => '<div class="tag ' + cl + '">' + lbl + '</div>').join('');
+  document.getElementById('resCharDesc').textContent = cm.desc + sm.extra;
+
+  /* 02 Trait Bars */
+  const tl = document.getElementById('traitList');
+  tl.innerHTML = '';
+  scores.forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'trait-row';
+    row.innerHTML = '<div class="trait-name">' + d.icon + ' ' + d.name + '</div><div class="trait-bar"><div class="trait-fill ' + d.fill + '" style="width:0" data-w="' + d.val + '%"></div></div><div class="trait-pct">' + d.val + '%</div>';
+    tl.appendChild(row);
+  });
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll('.trait-fill').forEach(b => { b.style.width = b.dataset.w; });
+  }, 200));
+
+  /* 03 Kekuatan & Kelemahan */
+  const top = [...scores].sort((a,b)=>b.val-a.val).slice(0,3);
+  const bot = [...scores].sort((a,b)=>a.val-b.val).slice(0,3);
+  document.getElementById('resStrengths').innerHTML = top.map(d => '<div class="sw-item">' + d.icon + ' <span>' + d.name + ' <b style="color:var(--leaf)">' + d.val + '%</b></span></div>').join('');
+  document.getElementById('resWeaknesses').innerHTML = bot.map(d => '<div class="sw-item">' + d.icon + ' <span>' + d.name + ' <b style="color:var(--coral)">' + d.val + '%</b></span></div>').join('');
+
+  /* 04 Emosi */
+  const emoSlant = {
+    kiri:'Kamu cenderung menyimpan perasaan sendiri dan tidak mudah terbuka. Kamu butuh dipercaya dulu sebelum bisa curhat. Teman-teman yang sabar akan sangat berarti bagimu.',
+    kanan:'Kamu tipe yang hangat dan ekspresif! Mudah berempati dan sering jadi tempat curhat teman-temanmu. Kamu senang dikelilingi orang-orang yang kamu sayangi.',
+    tegak:'Kamu cukup stabil secara emosional. Tidak mudah terbawa perasaan tapi juga tidak kaku — kamu pandai menyesuaikan diri.'
+  };
+  document.getElementById('resEmoDesc').textContent = emoSlant[data.slant]||'';
+  function setVal(id,v,c){const e=document.getElementById(id);e.textContent=v;e.className='psych-val '+(c||'');}
+  const aoM={loop:{v:'Kurang Terbuka',c:'warn'}, terbuka:{v:'Tinggi 🔓',c:'good'}, tidak_tahu:{v:'—',c:''}};
+  const dtM={loop:{v:'Sensitif 💧',c:'warn'}, lurus:{v:'Stabil 💪',c:'good'}, tidak_tahu:{v:'—',c:''}};
+  const prM={ringan:{v:'Rendah 🪶',c:'mid'}, sedang:{v:'Stabil ✅',c:'good'}, berat:{v:'Tinggi ⚡',c:'good'}};
+  const spM={sempit:{v:'Terbuka 🤝',c:'good'}, ideal:{v:'Seimbang ✅',c:'good'}, lebar:{v:'Mandiri 🏔️',c:'mid'}};
+  const am=aoM[data.ao]||aoM.tidak_tahu, dm=dtM[data.dt]||dtM.tidak_tahu, pm=prM[data.pressure]||prM.sedang, sm2=spM[data.space]||spM.ideal;
+  setVal('resHonesty',am.v,am.c); setVal('resSensitivity',dm.v,dm.c); setVal('resEnergy',pm.v,pm.c); setVal('resSocial',sm2.v,sm2.c);
+
+  /* 05 Motivasi */
+  const motMap = {
+    Pemimpin: '🏆 Kamu semangat kalau punya tanggung jawab besar dan bisa memimpin orang lain. Tantangan besar justru bikin kamu makin berapi-api!',
+    Eksekutor:'🎖️ Kamu semangat kalau pekerjaan selesai dengan tuntas dan hasilnya bisa dilihat langsung. Pengakuan atas kerja kerasmu sangat berarti.',
+    Mediator: '❤️ Kamu semangat kalau semua orang di sekitarmu bahagia dan rukun. Kamu punya hati yang besar dan selalu ingin berbuat baik.',
+    Kreator:  '🚀 Kamu semangat kalau punya kebebasan berkreasi dan ide-idemu dihargai. Rutinitas membosankan membuatmu kehilangan gairah!',
+  };
+  const slantMot = {kiri:' Kamu butuh rasa aman dan kepastian sebelum mau berjuang maksimal.', kanan:' Apresiasi dari orang lain adalah bahan bakar semangatmu!', tegak:' Kamu termotivasi dari dalam dirimu sendiri, tidak butuh pujian orang lain.'};
+  document.getElementById('resMotivation').textContent = (motMap[data.teamRole]||'') + (slantMot[data.slant]||'');
+
+  /* 06 VAKOG DIPERKAYA */
+  ['V','A','K'].forEach(v => document.getElementById('v'+v).classList.remove('active'));
+  const vagkData = {
+    Visual: {
+      id:'vV',
+      desc:'👁️ Kamu paling mudah paham lewat gambar, diagram, video, atau tulisan berwarna. Saat belajar, coba buat peta pikiran dan catatan berwarna-warni!',
+      ciri:['Bicara & makan agak cepat','Mementingkan penampilan','Pembaca cepat & tekun','Cepat ambil keputusan','Mudah terganggu keributan','Lebih suka baca dari dibacakan','Suka seni lukis/visual','Berpikir dalam gambar'],
+      tips:['📖 Membaca','✏️ Menulis catatan','🎨 Mewarnai & menggambar','🗺️ Mind Mapping','🖍️ Stabilo warna-warni','📹 Menonton video','🎬 Lihat gambar/animasi','💡 Berimajinasi visual']
+    },
+    Auditory: {
+      id:'vA',
+      desc:'👂 Kamu paling mudah paham dengan mendengar. Coba rekam penjelasan guru, diskusi dengan teman, atau jelaskan ulang materi ke orang lain!',
+      ciri:['Senang mendominasi pembicaraan','Belajar sambil dengarkan musik','Menggerakkan bibir saat baca','Pembicara yang fasih','Berbicara irama terpola','Mudah ingat yang didiskusikan','Lebih pandai eja dengan keras','Menirukan nada & warna suara'],
+      tips:['🎧 Mendengarkan penjelasan','💬 Diskusi kelompok','🎤 Berpidato & debat','🎵 Belajar sambil musik','📻 Dengarkan ceramah/berita','🗣️ Jelaskan ulang materi','📼 Rekam suara guru','🎶 Ubah materi jadi lagu']
+    },
+    Kinesthetic: {
+      id:'vK',
+      desc:'🙌 Kamu paling mudah paham dengan langsung mencoba! Belajar sambil bergerak, praktik langsung, dan simulasi sangat cocok untukmu!',
+      ciri:['Sensitif / peka / gampang baper','Cenderung banyak gerak (aktif)','Suka pindah-pindah tempat duduk','Pandang ke bawah saat berpikir','Suara rendah, lembut & berat','Berpikir dulu baru berbicara','Emosi dalam & stabil','Ekspresif saat senang atau sedih'],
+      tips:['🛠️ Praktik & peragaan','🎭 Drama & roleplay','⚽ Olahraga & outbound','🔬 Simulasi & eksperimen','🚶 Hafal sambil mondar-mandir','🏕️ Belajar luar ruangan','📐 Buat model/kerajinan','🎪 Study tour & kunjungan']
+    }
+  };
+  const vd = vagkData[data.learningStyle]||vagkData.Visual;
+  document.getElementById(vd.id).classList.add('active');
+  document.getElementById('resLearnDesc').textContent = vd.desc;
+  document.getElementById('vagkCiriList').innerHTML = vd.ciri.map(c => '<span class="vakog-ciri">✓ ' + c + '</span>').join('');
+  document.getElementById('learnTipsGrid').innerHTML = vd.tips.map(t => '<div class="learn-tip">' + t + '</div>').join('');
+
+  /* 07 Dominasi Otak DIPERKAYA */
+  const pL = data.pctLeft || 50;
+  const pR = data.pctRight || 50;
+  document.getElementById('pctLeft').textContent = pL + '%';
+  document.getElementById('pctRight').textContent = pR + '%';
+  const bL = document.getElementById('brainLeft');
+  const bR = document.getElementById('brainRight');
+  const isLeftDom = pL > pR;
+  const isBalanced = Math.abs(pL - pR) <= 16; // 1 jawaban selisih
+  bL.className = 'brain-card' + (isLeftDom && !isBalanced ? ' dom-left' : isBalanced ? '' : ' recessive');
+  bR.className = 'brain-card' + (!isLeftDom && !isBalanced ? ' dom-right' : isBalanced ? '' : ' recessive');
+  if(isBalanced){bL.className='brain-card dom-left';bR.className='brain-card dom-right';}
+
+  // Balance meter
+  document.getElementById('bbmBar').style.width = pL + '%';
+  let balanceNote = '';
+  if(isBalanced) balanceNote = '⚖️ Selamat! Otak kiri dan kananmu cukup seimbang! Ini adalah kondisi ideal untuk belajar secara optimal dan memperkuat daya ingat.';
+  else if(isLeftDom) balanceNote = '🧮 Otakmu dominan kiri (' + pL + '%). Kamu kuat di logika dan analisa. Latih kreativitas dan imajinasi untuk menyeimbangkan kemampuanmu!';
+  else balanceNote = '🎨 Otakmu dominan kanan (' + pR + '%). Kamu kuat di kreativitas dan intuisi. Latih kemampuan analisa dan logika untuk memaksimalkan potensimu!';
+  document.getElementById('brainBalanceNote').textContent = balanceNote;
+
+  document.getElementById('resBrainDesc').textContent = isBalanced
+    ? '⚖️ Luar biasa! Otak kiri dan kananmu bekerja secara seimbang. Ini artinya kamu memiliki kemampuan analisa logis sekaligus kreativitas yang kuat — perpaduan paling powerful!'
+    : isLeftDom
+    ? '🧮 Otak kirimu lebih dominan! Kamu cenderung suka berpikir logis, menganalisis, dan mengikuti aturan. Kamu cocok di bidang sains, matematika, teknologi, dan bahasa.'
+    : '🎨 Otak kananmu lebih dominan! Kamu cenderung kreatif, imajinatif, dan punya perasaan yang kuat. Kamu cocok di bidang seni, musik, sastra, dan kepemimpinan.';
+
+  const zd = {
+    atas:   {title:'☁️ Zona Atas · Si Pemikir', desc:'Kamu punya kekuatan besar dalam dunia pikiran dan imajinasi. Kamu suka memikirkan hal-hal yang dalam dan punya banyak ide brilian!', careers:[{i:'🔬',n:'Ilmuwan'},{i:'✍️',n:'Penulis'},{i:'🏛️',n:'Arsitek'},{i:'💻',n:'Programmer'},{i:'📊',n:'Analis'},{i:'👨‍🏫',n:'Guru'},{i:'🎬',n:'Sutradara'},{i:'🧑‍🎨',n:'Desainer'}]},
+    tengah: {title:'🤗 Zona Tengah · Si Fasilitator', desc:'Kamu berbakat di dunia sosial dan komunikasi! Kamu mudah dipercaya, pandai bergaul, dan selalu ada untuk orang-orang di sekitarmu.', careers:[{i:'👨‍⚕️',n:'Dokter'},{i:'🧑‍🏫',n:'Guru'},{i:'👥',n:'HR Manager'},{i:'📣',n:'Marketing'},{i:'🧠',n:'Psikolog'},{i:'🎤',n:'MC/Host'},{i:'🤝',n:'Konselor'},{i:'🏛️',n:'Diplomat'}]},
+    bawah:  {title:'⛏️ Zona Bawah · Si Eksekutor', desc:'Kamu berbakat di dunia praktik dan hasil nyata! Kamu pekerja keras sejati yang tidak bisa diam dan selalu ingin menghasilkan sesuatu yang konkret.', careers:[{i:'⚽',n:'Atlet'},{i:'⚙️',n:'Insinyur'},{i:'🍳',n:'Chef'},{i:'💊',n:'Dokter'},{i:'🏗️',n:'Kontraktor'},{i:'👨‍🍳',n:'Koki'},{i:'🌾',n:'Agripreneur'},{i:'💪',n:'Pelatih'}]},
+  };
+  const z = zd[data.zone]||zd.tengah;
+  document.getElementById('resZoneTitle').textContent = z.title;
+  document.getElementById('resZoneDesc').textContent = z.desc;
+  document.getElementById('resCareerGrid').innerHTML = z.careers.map(c => '<div class="career-pill">' + c.i + ' ' + c.n + '</div>').join('');
+
+  /* 08 MULTIPLE INTELLIGENCE */
+  buildMultipleIntelligence();
+
+  /* 09 Peran Tim */
+  const roleMap = {
+    Pemimpin: '👑 Kamu natural lahir sebagai pemimpin! Kamu senang mengambil inisiatif, mengatur strategi, dan memastikan semua orang tahu tugasnya. Tips: latih juga kemampuan mendengarkan pendapat anggota tim lainnya.',
+    Eksekutor:'⚙️ Kamu adalah pahlawan diam-diam dalam tim! Tanpa kamu yang tekun dan konsisten, tidak ada tugas yang selesai dengan sempurna. Tips: mulailah lebih percaya diri dalam menyuarakan idemu.',
+    Mediator: '🕊️ Kamu adalah perekat tim yang berharga! Kemampuanmu menjaga suasana tetap rukun membuat tim selalu kompak. Tips: latih juga ketegasanmu agar tidak terlalu mudah mengalah.',
+    Kreator:  '💡 Kamu adalah mesin ide yang tiada habisnya! Setiap ada masalah, kamu selalu punya solusi kreatif. Tips: latih juga kemampuan membuat rencana eksekusi yang detail.',
+  };
+  document.getElementById('resRoleDesc').textContent = roleMap[data.teamRole]||'—';
+
+  /* 10 Ekstrakulikuler */
+  buildEkskul();
+  /* 11 Mapel */
+  buildMapel();
+  /* 12 Pendekatan Guru */
+  buildTeacherApproach();
+
+  /* Red Flags */
+  const rfBlock = document.getElementById('redFlagBlock');
+  if (data.flags && data.flags.length > 0) {
+    rfBlock.style.display = 'block';
+    document.getElementById('resFlagsContent').innerHTML = data.flags.map(f =>
+      '<div class="alert alert-rose"><span>' + f.icon + '</span><span><b>' + f.label + '</b> — ' + flagDesc(f.key) + '</span></div>'
+    ).join('');
+  } else rfBlock.style.display = 'none';
+
+  /* Grafoterapi */
+  buildTherapy();
+  /* Motivational Footer */
+  buildMotFooter();
+}
+
+/* ── MULTIPLE INTELLIGENCE ── */
+function buildMultipleIntelligence() {
+  const miDB = {
+    Musical:       {em:'🎵', name:'Musikal',       pct:90, desc:'Kamu berbakat dalam dunia musik, ritme, dan melodi. Otak kananmu aktif saat mendengar atau memainkan musik. Ini kecerdasan yang sangat berharga!', careers:'Musisi, Komposer, Konduktor, Guru Musik, Sound Engineer'},
+    Interpersonal: {em:'👤', name:'Interpersonal',  pct:85, desc:'Kamu sangat mengenal dirimu sendiri — tahu betul apa kelebihan, kekurangan, dan keahlianmu. Ini adalah modal utama untuk sukses!', careers:'Psikolog, Coach, Motivator, Entrepreneur, Konselor'},
+    Intrapersonal: {em:'👥', name:'Sosial',          pct:85, desc:'Kamu pandai bergaul, bijaksana, dan bisa menempatkan diri dalam berbagai situasi sosial. Kamu mudah dipercaya dan disukai orang!', careers:'Diplomat, Guru, HR Manager, Event Organizer, Politisi'},
+    Mathematical:  {em:'🔢', name:'Matematik',       pct:88, desc:'Kamu berbakat dalam angka, kalkulasi, dan prediksi. Kamu cepat melihat pola dan hubungan antar bilangan!', careers:'Akuntan, Analis Data, Insinyur, Banker, Programmer'},
+    Language:      {em:'📖', name:'Linguistik',      pct:86, desc:'Kamu punya kecerdasan bahasa yang tinggi! Mudah beradaptasi dengan bahasa baru, dialek, dan cara komunikasi yang berbeda.', careers:'Penerjemah, Penulis, Jurnalis, Guru Bahasa, Diplomat'},
+    Logical:       {em:'🔍', name:'Logika',          pct:88, desc:'Kamu adalah pemikir analitis yang hebat! Kamu suka menganalisa secara mendalam, menimbang berbagai sisi, dan menarik kesimpulan yang tepat.', careers:'Peneliti, Hakim, Ilmuwan, Programmer, Analis'},
+    Kinesthetic:   {em:'🤸', name:'Kinestetik',      pct:84, desc:'Kamu cerdas dalam gerak dan tubuh! Olah raga, seni gerak, dan kegiatan fisik adalah bidangmu yang paling menonjol.', careers:'Atlet, Penari, Aktor, Terapis Fisik, Pelatih'},
+  };
+
+  const selected = data.multipleIntelligence || [];
+  const allMI = Object.keys(miDB);
+
+  // Hitung skor MI berdasarkan profil + pilihan pengguna
+  const miScores = allMI.map(key => {
+    let score = 40; // base
+    if(selected.includes(key)) score += 40; // self-report boost
+    // Cross-match dengan data lain
+    if(key==='Mathematical' && data.brainType==='Logika') score += 15;
+    if(key==='Musical' && data.learningStyle==='Auditory') score += 15;
+    if(key==='Kinesthetic' && data.learningStyle==='Kinesthetic') score += 15;
+    if(key==='Language' && data.slant==='kanan') score += 12;
+    if(key==='Intrapersonal' && data.slant==='kanan') score += 12;
+    if(key==='Interpersonal' && data.slant==='kiri') score += 12;
+    if(key==='Logical' && data.size==='kecil') score += 12;
+    if(key==='Musical' && data.brainType==='Perasaan') score += 8;
+    if(key==='Kinesthetic' && data.zone==='bawah') score += 10;
+    if(key==='Language' && data.zone==='atas') score += 10;
+    score = Math.min(98, score);
+    return {key, ...miDB[key], score};
+  }).sort((a,b) => b.score - a.score);
+
+  const topMI = miScores.slice(0,3);
+  const topNames = topMI.map(m => m.name).join(', ');
+  document.getElementById('resMIDesc').textContent = 'Berdasarkan profil lengkapmu, kombinasi kecerdasan dominanmu adalah: ' + topNames + '. Setiap orang memiliki kombinasi kecerdasan majemuk yang unik — tidak ada yang lebih baik dari yang lain!';
+
+  document.getElementById('resMIGrid').innerHTML = miScores.map(m =>
+    '<div class="mi-report-card' + (selected.includes(m.key)||m.score>=70?' highlighted':'') + '">' +
+    '<span class="mi-report-em">' + m.em + '</span>' +
+    '<div class="mi-report-name">' + m.name + '</div>' +
+    '<div class="mi-report-bar"><div class="mi-report-fill" style="width:0" data-w="' + m.score + '%"></div></div>' +
+    '<div class="mi-report-pct">' + m.score + '%</div></div>'
+  ).join('');
+
+  requestAnimationFrame(()=>setTimeout(()=>{
+    document.querySelectorAll('.mi-report-fill').forEach(b=>{b.style.width=b.dataset.w;});
+  },300));
+
+  // Detail 3 teratas
+  let detailHTML = '<div style="margin-top:14px;">';
+  topMI.forEach((m,i) => {
+    const colors = ['var(--violet-lt)','var(--sky-lt)','var(--leaf-lt)'];
+    const bcolors = ['var(--violet)','var(--sky)','var(--leaf)'];
+    detailHTML += '<div style="padding:14px;border-radius:12px;background:'+colors[i]+';border:2px solid '+bcolors[i]+'22;margin-bottom:10px;">';
+    detailHTML += '<div style="font-size:.88rem;font-weight:800;color:var(--ink);margin-bottom:5px;">' + m.em + ' #' + (i+1) + ' ' + m.name + ' (' + m.score + '%)</div>';
+    detailHTML += '<div style="font-size:.82rem;color:var(--ink-soft);margin-bottom:6px;line-height:1.5;">' + m.desc + '</div>';
+    detailHTML += '<div style="font-size:.76rem;font-weight:700;color:var(--ink-soft);">💼 Potensi Karier: ' + m.careers + '</div>';
+    detailHTML += '</div>';
+  });
+  detailHTML += '</div>';
+  document.getElementById('resMIDetail').innerHTML = detailHTML;
+}
+
+/* ── EKSTRAKULIKULER ── */
+function buildEkskul() {
+  const s=data.size, sl=data.slant, z=data.zone, ls=data.learningStyle, br=data.brainType, tr=data.teamRole, pr=data.pressure;
+  const mi=data.multipleIntelligence||[];
+  const all = [
+    {em:'⚽',name:'Olahraga / Tim', why:'Energi tinggi & jiwa tim', score:(pr==='berat'?3:0)+(tr==='Pemimpin'||tr==='Eksekutor'?2:0)+(z==='bawah'?3:0)+(mi.includes('Kinesthetic')?4:0)},
+    {em:'🎨',name:'Seni Rupa / Desain', why:'Kreativitas visual', score:(br==='Perasaan'?3:0)+(ls==='Visual'?3:0)+(z==='atas'?2:0)+(mi.includes('Musical')||mi.includes('Interpersonal')?2:0)},
+    {em:'🎭',name:'Drama / Teater', why:'Ekspresif & sosial', score:(sl==='kanan'?3:0)+(s==='besar'?2:0)+(tr==='Kreator'||tr==='Mediator'?2:0)+(mi.includes('Kinesthetic')?3:0)},
+    {em:'🎵',name:'Musik / Paduan Suara', why:'Rasa & ekspresi diri', score:(br==='Perasaan'?3:0)+(ls==='Auditory'?3:0)+(sl==='kanan'?2:0)+(mi.includes('Musical')?5:0)},
+    {em:'📸',name:'Fotografi / Film', why:'Kreativitas visual', score:(ls==='Visual'?3:0)+(z==='atas'?2:0)+(br==='Perasaan'?2:0)+(mi.includes('Language')?2:0)},
+    {em:'🔬',name:'KIR / Sains Club', why:'Analitis & investigasi', score:(s==='kecil'?3:0)+(br==='Logika'?3:0)+(z==='atas'?2:0)+(mi.includes('Logical')||mi.includes('Mathematical')?4:0)},
+    {em:'🗣️',name:'Debat / Public Speaking', why:'Komunikasi & logika', score:(s==='besar'?3:0)+(sl==='kanan'?2:0)+(tr==='Pemimpin'?3:0)+(mi.includes('Language')||mi.includes('Intrapersonal')?4:0)},
+    {em:'✍️',name:'Jurnalistik / Majalah', why:'Ekspresif & literasi', score:(z==='atas'?3:0)+(ls==='Visual'?2:0)+(sl==='kanan'?2:0)+(mi.includes('Language')?4:0)},
+    {em:'🤸',name:'Pramuka / PMR', why:'Sosial & kepedulian', score:(z==='tengah'?3:0)+(sl==='kanan'?2:0)+(tr==='Mediator'?3:0)+(mi.includes('Intrapersonal')?3:0)},
+    {em:'💻',name:'Coding / Robotik', why:'Logika & teknologi', score:(br==='Logika'?3:0)+(s==='kecil'?2:0)+(ls==='Kinesthetic'?2:0)+(mi.includes('Mathematical')||mi.includes('Logical')?4:0)},
+    {em:'🏊',name:'Olahraga Air / Renang', why:'Fisik & ketenangan', score:(pr==='berat'?2:0)+(z==='bawah'?2:0)+(mi.includes('Kinesthetic')?3:0)},
+    {em:'🌿',name:'Lingkungan Hidup', why:'Peduli & tanggung jawab', score:(sl==='kanan'?2:0)+(tr==='Mediator'?2:0)+(mi.includes('Intrapersonal')?2:0)},
+  ];
+  const top = all.sort((a,b)=>b.score-a.score).slice(0,6);
+  const descMap = {kanan:'Kamu sangat cocok dengan kegiatan yang melibatkan banyak orang dan ekspresi diri.', kiri:'Kamu cocok dengan ekskul yang membutuhkan konsentrasi dan kedalaman berpikir.', tegak:'Kamu cocok dengan ekskul yang seimbang antara intelektual dan sosial.'};
+  document.getElementById('resEkskulDesc').textContent = (descMap[sl]||'') + ' Rekomendasi juga mempertimbangkan kecerdasan majemukmu:';
+  document.getElementById('resEkskulGrid').innerHTML = top.map(e => '<div class="ekskul-card"><span class="ekskul-em">' + e.em + '</span><div class="ekskul-name">' + e.name + '</div><div class="ekskul-why">' + e.why + '</div></div>').join('');
+}
+
+/* ── MATA PELAJARAN ── */
+function buildMapel() {
+  const br=data.brainType, ls=data.learningStyle, z=data.zone, s=data.size;
+  const mi=data.multipleIntelligence||[];
+  const jenjang=data.jenjang;
+  const mapelSD = [
+    {em:'🔢',name:'Matematika', fill:'tf-sky',   score:((br==='Logika'?20:5)+(s==='kecil'?15:5)+(mi.includes('Mathematical')?20:0)+40)},
+    {em:'📖',name:'Bhs. Indonesia', fill:'tf-leaf', score:((z==='atas'?15:5)+(ls==='Auditory'?12:5)+(mi.includes('Language')?20:0)+40)},
+    {em:'🌍',name:'IPS / PPKn', fill:'tf-violet',score:((z==='tengah'?15:5)+(data.slant==='kanan'?12:5)+(mi.includes('Intrapersonal')?20:0)+40)},
+    {em:'🔭',name:'IPA', fill:'tf-sky', score:((z==='atas'?15:5)+(br==='Logika'?15:5)+(mi.includes('Logical')?20:0)+40)},
+    {em:'🎨',name:'Seni Budaya', fill:'tf-pink', score:((br==='Perasaan'?15:5)+(ls==='Visual'?15:5)+(mi.includes('Musical')||mi.includes('Interpersonal')?20:0)+40)},
+    {em:'⚽',name:'PJOK', fill:'tf-coral', score:((z==='bawah'?15:5)+(data.pressure==='berat'?15:5)+(mi.includes('Kinesthetic')?20:0)+40)},
+  ];
+  const mapelSMP = [
+    {em:'🔢',name:'Matematika', fill:'tf-sky', score:((br==='Logika'?20:5)+(s==='kecil'?15:5)+(mi.includes('Mathematical')?20:0)+35)},
+    {em:'🔭',name:'IPA', fill:'tf-sky', score:((z==='atas'?15:5)+(br==='Logika'?15:5)+(mi.includes('Logical')?20:0)+35)},
+    {em:'🌍',name:'IPS', fill:'tf-violet', score:((z==='tengah'?15:5)+(data.slant==='kanan'?12:5)+(mi.includes('Intrapersonal')?20:0)+35)},
+    {em:'📖',name:'Bhs. Indonesia', fill:'tf-leaf', score:((z==='atas'?15:5)+(ls==='Auditory'?12:5)+(mi.includes('Language')?20:0)+35)},
+    {em:'🌐',name:'Bhs. Inggris', fill:'tf-leaf', score:((ls==='Auditory'?15:5)+(data.slant==='kanan'?12:5)+(mi.includes('Language')?20:0)+35)},
+    {em:'🎨',name:'Seni Budaya', fill:'tf-pink', score:((br==='Perasaan'?15:5)+(ls==='Visual'?15:5)+(mi.includes('Musical')?20:0)+35)},
+    {em:'💻',name:'TIK / Komputer', fill:'tf-sky', score:((br==='Logika'?15:5)+(ls==='Visual'?12:5)+(mi.includes('Mathematical')||mi.includes('Logical')?15:0)+35)},
+    {em:'⚽',name:'PJOK', fill:'tf-coral', score:((z==='bawah'?15:5)+(data.pressure==='berat'?15:5)+(mi.includes('Kinesthetic')?20:0)+35)},
+  ];
+  const mapelSMA = [
+    {em:'🔢',name:'Matematika', fill:'tf-sky', score:((br==='Logika'?20:5)+(s==='kecil'?15:5)+(mi.includes('Mathematical')?20:0)+30)},
+    {em:'⚛️',name:'Fisika', fill:'tf-sky', score:((br==='Logika'?18:5)+(z==='atas'?15:5)+(mi.includes('Logical')||mi.includes('Mathematical')?18:0)+30)},
+    {em:'🧪',name:'Kimia', fill:'tf-leaf', score:((s==='kecil'?15:5)+(br==='Logika'?15:5)+(mi.includes('Logical')?18:0)+30)},
+    {em:'🧬',name:'Biologi', fill:'tf-leaf', score:((z==='tengah'?15:5)+(br==='Perasaan'?12:5)+(mi.includes('Kinesthetic')?15:0)+30)},
+    {em:'🌍',name:'Geografi/Sos', fill:'tf-violet', score:((z==='tengah'?15:5)+(data.slant==='kanan'?12:5)+(mi.includes('Intrapersonal')?18:0)+30)},
+    {em:'📖',name:'Bhs. Indonesia', fill:'tf-leaf', score:((z==='atas'?15:5)+(ls==='Auditory'?12:5)+(mi.includes('Language')?20:0)+30)},
+    {em:'🌐',name:'Bhs. Inggris', fill:'tf-leaf', score:((ls==='Auditory'?15:5)+(data.slant==='kanan'?12:5)+(mi.includes('Language')?20:0)+30)},
+    {em:'💰',name:'Ekonomi', fill:'tf-sun', score:((br==='Logika'?15:5)+(z==='tengah'?12:5)+(mi.includes('Mathematical')||mi.includes('Intrapersonal')?15:0)+30)},
+    {em:'🎨',name:'Seni / DKV', fill:'tf-pink', score:((br==='Perasaan'?18:5)+(ls==='Visual'?15:5)+(mi.includes('Musical')||mi.includes('Interpersonal')?20:0)+30)},
+    {em:'💻',name:'Informatika', fill:'tf-sky', score:((br==='Logika'?18:5)+(ls==='Visual'?12:5)+(mi.includes('Mathematical')||mi.includes('Logical')?18:0)+30)},
+  ];
+  let list = jenjang==='SD'?mapelSD:jenjang==='SMP'?mapelSMP:mapelSMA;
+  const sorted = [...list].sort((a,b)=>b.score-a.score).map(m=>({...m,score:Math.min(98,m.score)}));
+  document.getElementById('resMapelDesc').textContent = 'Berdasarkan profil karakter, gaya belajar, dominasi otak, dan kecerdasan majemukmu:';
+  document.getElementById('resMapelGrid').innerHTML = sorted.slice(0,8).map(m =>
+    '<div class="mapel-card"><div class="mapel-header"><span class="mapel-em">' + m.em + '</span><div class="mapel-name">' + m.name + '</div></div><div class="mapel-bar"><div class="mapel-fill ' + m.fill + '" style="width:0" data-w="' + m.score + '%"></div></div><div class="mapel-pct">' + m.score + '% Kesesuaian</div></div>'
+  ).join('');
+  requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('.mapel-fill').forEach(b=>{b.style.width=b.dataset.w;});},300));
+}
+
+/* ── TEACHER APPROACH ── */
+function buildTeacherApproach() {
+  const s=data.size, sl=data.slant, z=data.zone, ls=data.learningStyle, br=data.brainType, ao=data.ao, dt=data.dt, tr=data.teamRole;
+  const mi=data.multipleIntelligence||[];
+  const pL=data.pctLeft||50, pR=data.pctRight||50;
+  const approaches = [];
+
+  if(sl==='kanan') approaches.push({em:'💬',title:'Gunakan Komunikasi yang Hangat & Personal',desc:'Peserta ini responsif terhadap hubungan yang hangat. Sapa dengan nama, tunjukkan kepedulian, dan apresiasi usahanya secara verbal. Kritik sebaiknya disampaikan dengan empati.'});
+  else if(sl==='kiri') approaches.push({em:'🤝',title:'Bangun Kepercayaan Terlebih Dahulu',desc:'Peserta ini butuh waktu untuk terbuka. Jangan memaksanya bicara di depan kelas. Pendekatan one-on-one jauh lebih efektif untuk menggali potensinya.'});
+  else approaches.push({em:'⚖️',title:'Berikan Penjelasan yang Logis & Terstruktur',desc:'Peserta ini menghargai fakta dan penjelasan yang teratur. Jelaskan alasan di balik setiap aturan. Diskusi berbasis data dan logika akan sangat disukai.'});
+
+  if(ls==='Visual') approaches.push({em:'🖼️',title:'Gunakan Media Visual yang Beragam',desc:'Sajikan materi dalam bentuk diagram, infografis, peta pikiran, atau video. Minta peserta membuat catatan berwarna atau poster ringkasan materi. Manfaatkan stabilo warna-warni!'});
+  else if(ls==='Auditory') approaches.push({em:'🎧',title:'Perbanyak Diskusi & Penjelasan Lisan',desc:'Peserta ini menyerap informasi paling baik lewat telinga. Perbanyak sesi tanya jawab, diskusi kelompok, dan penjelasan verbal. Biarkan ia menjelaskan kembali apa yang sudah dipahami.'});
+  else approaches.push({em:'🛠️',title:'Terapkan Pembelajaran Berbasis Praktik',desc:'Peserta ini butuh "merasakan" materi secara langsung. Rancang kegiatan praktikum, simulasi, roleplay, atau kunjungan lapangan. Belajar sambil bergerak sangat efektif untuknya.'});
+
+  // Brain-based teaching
+  if(Math.abs(pL-pR) <= 16) approaches.push({em:'⚖️',title:'Kombinasikan Pendekatan Logis & Kreatif',desc:'Otak peserta ini seimbang! Sesekali gunakan soal logis-analitis, sesekali gunakan proyek kreatif dan ekspresif. Variasi ini akan membuat peserta sangat termotivasi.'});
+  else if(pL>pR) approaches.push({em:'🎨',title:'Rangsang Otak Kanan untuk Keseimbangan',desc:'Dominan otak kiri — kuat di logika. Latih juga kreativitasnya dengan proyek seni, musik, atau cerita bebas. Ini akan membantu mengoptimalkan memori jangka panjang peserta.'});
+  else approaches.push({em:'🧮',title:'Perkuat Kemampuan Analitis & Logika',desc:'Dominan otak kanan — kuat di kreativitas. Bantu juga dengan latihan analisa terstruktur, soal berpola, dan penulisan yang rapi. Ini menyeimbangkan kemampuan berpikir peserta.'});
+
+  if(s==='kecil') approaches.push({em:'🌱',title:'Berikan Dorongan & Boost Kepercayaan Diri',desc:'Peserta ini mungkin kurang percaya diri meski sebenarnya sangat mampu. Berikan pujian spesifik atas pencapaian kecilnya dan libatkan dalam tugas yang membuatnya merasa berkontribusi.'});
+  else if(s==='besar') approaches.push({em:'🎯',title:'Berikan Tantangan & Tanggung Jawab',desc:'Peserta ini butuh ruang untuk "tampil". Berikan peran kepemimpinan kecil seperti ketua kelompok, presentasi, atau tutor sebaya untuk menyalurkan energinya secara positif.'});
+
+  if(dt==='loop') approaches.push({em:'💝',title:'Sampaikan Kritik dengan Sangat Hati-hati',desc:'Peserta ini memiliki sensitivitas tinggi. Hindari kritik di depan umum. Gunakan teknik sandwich (positif → perbaikan → positif) saat memberi masukan.'});
+  if(ao==='loop') approaches.push({em:'🔑',title:'Ciptakan Lingkungan yang Aman untuk Jujur',desc:'Peserta ini cenderung menyimpan pendapat sendiri. Buat suasana kelas bebas judgement. Kotak saran anonim atau jurnal harian bisa membantu ia lebih terbuka.'});
+
+  // MI-based approaches
+  if(mi.includes('Musical')) approaches.push({em:'🎵',title:'Integrasikan Musik dalam Pembelajaran',desc:'Peserta ini memiliki kecerdasan musikal. Gunakan lagu, ritme, atau rap untuk menghafal materi. Belajar sambil musik instrumental juga sangat membantu konsentrasinya.'});
+  if(mi.includes('Kinesthetic')) approaches.push({em:'🤸',title:'Perbanyak Aktivitas Fisik & Gerak',desc:'Kecerdasan kinestetiknya tinggi. Rancang pembelajaran berbasis gerakan: roleplaying, simulasi, olahraga belajar, atau kunjungan lapangan. Duduk diam terlalu lama akan mengurangi konsentrasinya.'});
+  if(mi.includes('Logical')||mi.includes('Mathematical')) approaches.push({em:'🔢',title:'Sajikan Tantangan Logika & Analisa',desc:'Peserta ini sangat menikmati pemecahan masalah dan logika. Berikan soal berpikir kritis, puzzle, dan proyek riset yang menantang kemampuan analitisnya.'});
+
+  document.getElementById('resApproachGrid').innerHTML = approaches.slice(0,6).map(a =>
+    '<div class="approach-card"><div class="approach-em">' + a.em + '</div><div class="approach-body"><div class="approach-title">' + a.title + '</div><div class="approach-desc">' + a.desc + '</div></div></div>'
+  ).join('');
+}
+
+/* ── FLAG DESC ── */
+function flagDesc(k) {
+  return {
+    margin:'Margin kiri yang sempit menunjukkan kemungkinan masih terikat peristiwa masa lalu. Perlu pendampingan untuk membantu melepas beban ini.',
+    baseline:'Garis tulisan yang turun adalah sinyal kelelahan mental atau kurang semangat. Prioritaskan istirahat dan lingkungan yang mendukung.',
+    heavy:'Tekanan tulisan sangat berat menandakan emosi yang perlu disalurkan. Coba aktivitas fisik atau seni sebagai media ekspresi.',
+    crush:'Huruf yang berhimpitan menandakan pikiran yang sesak. Bantu dengan journaling atau teknik relaksasi sederhana.'
+  }[k]||'Perlu perhatian lebih lanjut.';
+}
+
+/* ── THERAPY ── */
+function buildTherapy() {
+  const tips = [];
+  if(data.size==='kecil')   tips.push('✏️ Latihan menulis lebih besar setiap hari selama 5 menit untuk meningkatkan rasa percaya diri dan keberanian tampil.');
+  if(data.size==='besar')   tips.push('📏 Latihan menulis lebih kecil dan rapi untuk melatih ketelitian, kesabaran, dan fokus terhadap detail.');
+  if(data.size==='variasi') tips.push('📐 Latihan menulis di kertas bergaris setiap hari 10 menit untuk melatih konsistensi dan kestabilan emosi.');
+  if(data.slant==='kiri')   tips.push('➡️ Coba latihan menulis dengan sedikit miring ke kanan untuk melatih keterbukaan dan keberanian mengekspresikan perasaan.');
+  if(data.ao==='loop')      tips.push('🔓 Latihan menulis huruf "a" dan "o" yang terbuka sempurna — latihan simbolik untuk melatih kejujuran dan keterbukaan diri.');
+  if(data.dt==='loop')      tips.push('🗡️ Latihan menulis batang huruf "d" dan "t" yang lurus tegak untuk melatih ketabahan dan kemampuan menerima kritik.');
+  if(data.pressure==='berat') tips.push('🪶 Latihan menulis dengan tekanan lebih ringan menggunakan pensil 2B — membantu mengurai ketegangan emosi.');
+  if(data.flags&&data.flags.some(f=>f.key==='baseline')) tips.push('📈 Terapi baseline ascending: tuliskan 3 kalimat positif setiap pagi dengan garis naik — membangun semangat dan optimisme!');
+  if(data.flags&&data.flags.some(f=>f.key==='crush'))    tips.push('🌬️ Berikan jarak cukup antar kata — latihan memberi "ruang nafas" pada pikiran yang penuh sesak.');
+  // MI-based therapy
+  if(data.multipleIntelligence&&data.multipleIntelligence.includes('Musical')) tips.push('🎵 Manfaatkan kecerdasan musikalmu: ubah materi pelajaran menjadi lagu atau rap agar lebih mudah dihafal!');
+  if(data.multipleIntelligence&&data.multipleIntelligence.includes('Kinesthetic')) tips.push('🤸 Manfaatkan kecerdasan kinestetikmu: belajar sambil bergerak, membuat gesture, atau roleplay materi pelajaran!');
+
+  document.getElementById('resTherapy').innerHTML = tips.length > 0
+    ? tips.map((t,i)=>'<div class="therapy-item"><div class="therapy-num">'+(i+1)+'</div><div>'+t+'</div></div>').join('')
+    : '<div class="therapy-item"><div class="therapy-num">✓</div><div>🌟 Tulisanmu menunjukkan keseimbangan yang baik! Terus pertahankan kebiasaan menulis tangan secara rutin — sangat baik untuk kesehatan pikiranmu.</div></div>';
+}
+
+/* ── MOTIVATIONAL FOOTER ── */
+function buildMotFooter() {
+  const messages = {
+    Pemimpin: {em:'👑', msg:'Kamu adalah pemimpin masa depan! Terus asah kemampuanmu memimpin dengan hati dan kepala yang jernih. Dunia butuh pemimpin sepertimu! 🌏'},
+    Eksekutor:{em:'⚙️', msg:'Kamu adalah pahlawan sejati yang bekerja tanpa banyak bicara! Konsistensi dan ketekunanmu adalah kekuatan terbesar. Terus berkarya! 💪'},
+    Mediator: {em:'🕊️', msg:'Kamu adalah penjaga kedamaian yang luar biasa! Kemampuanmu menyatukan orang adalah hadiah sangat berharga. Terus sebarkan kebaikan! ❤️'},
+    Kreator:  {em:'💡', msg:'Kamu adalah bintang kreatif yang bersinar! Ide-idemu adalah aset berharga. Terus berkarya dan jangan berhenti bermimpi besar! 🚀'},
+  };
+  const m = messages[data.teamRole]||messages.Eksekutor;
+  document.getElementById('motEmoji').textContent = m.em;
+  document.getElementById('motMessage').textContent = m.msg;
+}
+
+/* ── IMAGE UPLOAD ── */
+document.getElementById('fileInput').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById('previewImage');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    document.getElementById('uploadPlaceholder').style.display = 'none';
+    document.getElementById('uploadZone').classList.add('has-img');
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>
